@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi clase de la Primaria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef; /* Igual que las otras páginas */
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;      
+    }
+
+    .contenedor {
+      background: #ffffff;
+      padding: 20px 18px 24px;
+      max-width: 970px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú suerior (igual estilo que index y App 1) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(9, 231, 23, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition: 
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42,0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+    .fila-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #1d4ed8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      color: #111827;
+    }
+
+    .texto {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+
+    .ilustracion {
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 6px;
+      color: #111827;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ilustracion span.icono {
+      font-size: 1.6rem;
+    }
+
+    .lista-simple {
+      padding-left: 18px;
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: #374151;
+    }
+
+    .titulo-seccion {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .minijuego-titulo {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .minijuego-pregunta {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .minijuego-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opcion-btn {
+      width: 100%;
+      text-align: left;
+      border-radius: 12px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s,
+      transform 0.1s, 
+      box-shadow 0.1s;
+    }
+
+    .opcion-btn:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .opcion-btn:disabled {
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+      opacity: 0.97;
+    }
+
+    .opcion-correcta {
+      background: #dcfce7 !important;
+      border-color: #16a34a;
+    }
+
+    .opcion-incorrecta {
+      background: #fee2e2 !important;
+      border-color: #b91c1c;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pie {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #060231;
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor" aria-labelledby="titulo-principal">
+    <header>
+    <h1 id="titulo-principal">Mi clase de la Primaria</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de la primaria">
+    <a href="index.html">Inicio</a>
+        <a href="app 1 primaria.html">App 1</a>
+        <a href="app 2 primaria.html" class="active">App 2</a>
+        <a href="app 3 primaria.html">App 3</a>
+        <a href="app 4 primaria.html">App 4</a>
+        <a href="app 5 primaria.html">App 5</a>
+        <a href="app 6 primaria.html">App 6</a>
+        <a href="app 7 primaria.html">App 7</a>
+        <a href="app 8 primaria.html">App 8</a>
+        <a href="app 9 primaria.html">App 9</a>
+        <a href="app 10 primaria.html">Artículos de Fe</a>
+      </nav>
+    </header>
+
+    <p class="descripcion">
+      Elige un tema y verás una pequeña “lección” para niños: idea central, pregunta para conversar,
+      reto de la semana y un minijuego de pregunta y respuesta.
+    </p>
+
+    <div class="fila-controles">
+      <label for="select-tema">Tema:</label>
+      <select id="select-tema">
+        <option value="jesus">Jesús me ama</option>
+        <option value="oracion">La Oración</option>
+        <option value="familia">Mi Familia</option>
+        <option value="servicio">El Servicio</option>
+        <option value="escrituras">Las Escrituras</option>
+        <option value="diezmo">El Diezmo</option>
+        <option value="ofrendas">Las Ofrendas</option>
+        <option value="templo">El Templo</option>
+      </select>
+      <button class="btn-primario" id="btn-mostrar">Mostrar tema</button>
+    </div>
+
+    <div class="grid">
+      <!-- Columna izquierda: lección -->
+      <div>
+        <div class="tarjeta">
+          <h2 id="titulo-tema">Tema</h2>
+          <div class="chip">
+            📖 Escritura base: <span id="verso-tema">Referencia</span>
+          </div>
+          <p class="texto" id="resumen-tema"></p>
+
+          <div class="ilustracion">
+            <span class="icono">🖼️</span>
+            <div>
+              <div class="titulo-seccion">Idea de ilustración</div>
+              <div class="texto" id="ilustracion-texto"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Para conversar</h2>
+          <p class="texto" id="pregunta-conversacion"></p>
+          <div class="titulo-seccion" style="margin-top:10px;">Reto de la semana</div>
+          <ul class="lista-simple" id="reto-semana"></ul>
+        </div>
+      </div>
+
+      <!-- Columna derecha: minijuego -->
+      <div>
+        <div class="tarjeta">
+          <div class="minijuego-titulo">Minijuego: Escoge lo que sigue a Jesús</div>
+          <p class="minijuego-pregunta" id="minijuego-pregunta"></p>
+          <div class="minijuego-opciones" id="minijuego-opciones">
+            <!-- Botones aquí -->
+          </div>
+          <div id="minijuego-feedback" class="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pie">
+      Puedes usar esto en la noche de hogar, en la clase de la Primaria o como repaso en casa.
+    </p>
+  </main>
+
+  <script>
+    const temas = {
+      jesus: {
+        titulo: "Jesús me ama",
+        versiculo: "Lucas 18:16",
+        resumen: "Jesús conoce a cada niño y los ama. Podemos sentir Su amor al orar, leer las Escrituras y tratar a otros con amabilidad.",
+        ilustracion: "Niños y niñas de distintos lugares del mundo, tomados de la mano junto a Jesús, todos sonriendo.",
+        conversacion: "¿Cuándo has sentido que Jesús te ama? Puede ser un momento en que alguien te ayudó, te escuchó o sentiste paz al orar.",
+        reto: [
+          "Decir cada día: “Jesús me ama y me conoce”.",
+          "Hacer una cosa amable por alguien que parezca triste o solo."
+        ],
+        juego: {
+          pregunta: "¿Cuál de estas acciones se parece más a seguir el ejemplo de Jesús?",
+          opciones: [
+            {
+              texto: "Compartir tu juguete favorito con alguien que está triste.",
+              correcta: true,
+              explicacion: "Jesús compartía amor y consuelo con quienes estaban tristes. Compartir es una forma de mostrar Su amor."
+            },
+            {
+              texto: "Reírte de un compañero cuando se equivoca.",
+              correcta: false,
+              explicacion: "Reírse de los demás los hace sentir mal. Jesús enseñó a tratar a todos con respeto y amor."
+            },
+            {
+              texto: "Ignorar a un niño que está solo en el recreo.",
+              correcta: false,
+              explicacion: "Jesús se acercaba a quienes estaban solos. Podemos invitar a otros a jugar o conversar."
+            }
+          ]
+        }
+      },
+      oracion: {
+        titulo: "La oración",
+        versiculo: "3 Nefi 18:19",
+        resumen: "Podemos hablar con nuestro Padre Celestial por medio de la oración. Él nos escucha y nos ayuda.",
+        ilustracion: "Un niño o niña arrodillado junto a su cama, con las manos juntas, orando en la noche.",
+        conversacion: "¿Qué cosas te gusta decirle a tu Padre Celestial cuando oras? ¿Por qué crees que Él quiere escucharte?",
+        reto: [
+          "Orar por la mañana y por la noche durante esta semana.",
+          "Incluir en la oración gracias por algo específico que te haya pasado cada día."
+        ],
+        juego: {
+          pregunta: "¿Qué muestra mejor que queremos hablar con nuestro Padre Celestial?",
+          opciones: [
+            {
+              texto: "Orar solo cuando tenemos un problema muy grande.",
+              correcta: false,
+              explicacion: "Podemos orar siempre: para pedir ayuda, dar gracias y sentirnos cerca de Él."
+            },
+            {
+              texto: "Orar cada día, aunque sea una oración sencilla.",
+              correcta: true,
+              explicacion: "Las oraciones constantes, aunque sean cortas, muestran nuestra fe y amor por Dios."
+            },
+            {
+              texto: "Nunca orar, porque “ya sabe todo”.",
+              correcta: false,
+              explicacion: "Aunque Él sabe todo, desea que hablemos con Él, como un Padre amoroso."
+            }
+          ]
+        }
+      },
+      familia: {
+        titulo: "Mi familia",
+        versiculo: "Proclama sobre la familia (resumen)",
+        resumen: "Las familias son parte del plan de Dios. Podemos demostrar amor ayudando, perdonando y pasando tiempo juntos.",
+        ilustracion: "Una familia reunida leyendo juntos, o jugando un juego de mesa con sonrisas.",
+        conversacion: "¿Qué cosas hacen en familia que te ayudan a sentir amor y unidad? ¿Cómo puedes tú ayudar a que haya más paz en casa?",
+        reto: [
+          "Ofrecerte para ayudar con una tarea de la casa sin que te lo pidan.",
+          "Decir a cada miembro de tu familia algo que aprecias de él o ella."
+        ],
+        juego: {
+          pregunta: "Hoy hubo una discusión en casa. ¿Qué se parece más a seguir a Jesús?",
+          opciones: [
+            {
+              texto: "Gritar para que se escuche tu opinión más fuerte que todos.",
+              correcta: false,
+              explicacion: "Gritar solo aumenta el enojo. Jesús enseñó a hablar con amor y a escuchar."
+            },
+            {
+              texto: "Escuchar, hablar con calma y pedir perdón si tú también te equivocaste.",
+              correcta: true,
+              explicacion: "Jesús nos enseña a perdonar y a buscar la paz, incluso cuando es difícil."
+            },
+            {
+              texto: "Cerrar la puerta muy fuerte y no hablar con nadie en todo el día.",
+              correcta: false,
+              explicacion: "Alejarse puede lastimar más. A veces necesitamos un momento, pero luego podemos intentar arreglar las cosas."
+            }
+          ]
+        }
+      },
+      servicio: {
+        titulo: "El servicio",
+        versiculo: "Mosíah 2:17",
+        resumen: "Cuando ayudamos a otras personas, también estamos sirviendo a Dios. Aun los pequeños actos de servicio son importantes.",
+        ilustracion: "Niños ayudando a limpiar un parque, recoger juguetes o llevar una bolsa de compras a una persona mayor.",
+        conversacion: "¿A quién podrías servir esta semana? ¿Qué cosas pequeñas podrías hacer para ayudar en casa o en el colegio?",
+        reto: [
+          "Hacer al menos un acto de servicio secreto (sin contarlo) por alguien.",
+          "Ayudar en una tarea de la casa sin quejarte."
+        ],
+        juego: {
+          pregunta: "¿Cuál de estas opciones muestra mejor el servicio cristiano?",
+          opciones: [
+            {
+              texto: "Ayudar a poner la mesa solo si te prometen un premio.",
+              correcta: false,
+              explicacion: "Ayudar está bien, pero es aún mejor cuando lo hacemos por amor, no solo por un premio."
+            },
+            {
+              texto: "Ver que alguien necesita ayuda y ofrecerte con buena actitud.",
+              correcta: true,
+              explicacion: "Jesús servía con amor y sin esperar algo a cambio. Podemos intentar hacer lo mismo."
+            },
+            {
+              texto: "Dejar que otros hagan todo para no cansarte.",
+              correcta: false,
+              explicacion: "Compartir el trabajo es una forma de amar y cuidar a los demás."
+            }
+          ]
+        }
+      },
+      escrituras: {
+        titulo: "Las Escrituras",
+        versiculo: "2 Timoteo 3:15 (referencia)",
+        resumen: "Las Escrituras nos enseñan acerca de Jesucristo y de Su Evangelio. Leerlas nos ayuda a tomar buenas decisiones.",
+        ilustracion: "Un niño leyendo un libro de Escrituras con marcadores de colores y una luz cálida.",
+        conversacion: "¿Qué historia de las Escrituras te gusta más y por qué? ¿Qué te enseña acerca de Jesús o de cómo vivir?",
+        reto: [
+          "Leer un versículo de las Escrituras cada día con un adulto.",
+          "Elegir un personaje de las Escrituras y contarle a tu familia qué aprendiste de su ejemplo."
+        ],
+        juego: {
+          pregunta: "¿Qué ayuda mejor a aprender del Evangelio usando las Escrituras?",
+          opciones: [
+            {
+              texto: "Leer solo la portada y luego cerrar el libro.",
+              correcta: false,
+              explicacion: "Leer muy poquito no nos deja aprender mucho. Podemos leer aunque sea unos versículos cada vez."
+            },
+            {
+              texto: "Leer un poco, pensar en lo que dice y hablarlo con tu familia.",
+              correcta: true,
+              explicacion: "Meditar y conversar sobre lo que leemos nos ayuda a entender y aplicar las enseñanzas."
+            },
+            {
+              texto: "Usar las Escrituras solo como objeto para decorar la sala.",
+              correcta: false,
+              explicacion: "Las Escrituras son para ser leídas y vividas, no solo para estar guardadas."
+            }
+          ]
+        }
+      },
+      diezmo: {
+        titulo: "El Diezmo",
+        versiculo: "3 nefi 24:8-11 (referencia)",
+        resumen: "¿Robará el hombre a Dios?, traed todos los diezmos al alfolí y probadme ahora en esto... comparar con Malaquias 8:10-11",
+        ilustracion: "La viuda en el Templo",
+        conversacion: "¿de que manera podrías prepararte para cumplir con este mandamiento? ¿porqué es importante cumplir con la ley del Diezmo?",
+        reto: [
+          "Estudiar esta semana sobre las bendiciones de pagar el Diezmo.",
+          "Comenzar a ahorrar cada dinerito que pueda tener."
+        ],
+        juego: {
+          pregunta: "El Diezmo es iportante debido a:",
+          opciones: [
+            {
+              texto: "si pago el Diezmo recibiré mucho más dinero",
+              correcta: false,
+              explicacion: "no pagamos el Diezmo para tener más dinero, sino para ser bendecidos",              
+            },
+            {
+              texto: "al pagar el Diezmo estaré ayudando a nuestro Padre Celestial a edificar el reino",
+              correcta: true,
+              explicacion: "con el Diezmo, se pueden contruir Templos, imprimir Libros de Mormón, ayudar a personas pobres, construir casas para personas que lo han perdido todo, etc.",
+            },
+            {
+              texto: "el Diezmo es el Mandamiento más importante",
+              correcta: false,
+              explicacion: "la Ley del Diezmo es importante como lo son todos los madamientos y leyes que nuestro Padre Celestial nos dejó."
+            }
+          ]
+        }
+      },
+      ofrendas: {
+        titulo: "Las Ofrendas",
+        versiculo: "Moroni 7:6 (referencia)",
+        resumen: "la ofrenda debe ser con intención",
+        ilustracion: "el jóven rico",
+        conversacion: "¿de que otra manera podría pagar una ofrenda de ayuno?. el servir a otros debe ser desde el corazón, de lo contrario no sirve de nada",
+        reto: [
+          "Leer escrituras que me ayuden a comprender este principio",
+          "Prepararme para ofrendar o para servir a otros"
+        ],
+        juego: {
+          pregunta: "Las Ofrendas son importantes debido a:",
+          opciones: [
+            {
+              texto: "al pagar una ofrenda de ayuno me libero de pagar el diezmo",
+              correcta: false,
+              explicacion: "una Ofrenda de ayuno no es mas ni menos importante que el Diezmo",
+            },
+            {
+              texto: "una Ofrenda de ayuno debe ser generosa",
+              correcta: true,
+              explicacion: "las Ofrendas deben ser generosas ya que serán de ayuda para quienes mas lo necesitan.",
+            },
+            {
+              texto: "la Ofrenda de ayuno nos libera de todos los pecados",
+              correcta: false,
+              explicacion: "el pago de una Ofrenda no significa que seremos perdonados de pecados, para eso es el Arrepentiminto."
+            }
+          ]
+        }
+      },
+      templo: {
+        titulo: "El Templo",
+        versiculo: "2 Nefi 12 (referencia)",
+        resumen: "Isaías ve el templo de los postreros días, el recogimiento de Israel, el juicio y la paz milenarios.",
+        ilustracion: "Templo de Concepción",
+        conversacion: "¿cómo me preparo para asistir al Santo Templo? ¿cómo me ayuda el asistir al Santo Templo?",
+        reto: [
+          "Hablar sobre la importancia de asistir al Templo como familia en la noche de hogar de esta semana",
+          "Esta semana le pediré a mis padres que veamos peliculas o videos sobre el Templo"
+        ],
+        juego: {
+          pregunta: "Asistir al Santo Templo es importante porque:",
+          opciones: [
+            {
+              texto: "me ayuda a poner las cosas de Dios en primer lugar",
+              correcta: true,
+              explicacion: "Cuando asistimos al Santo Templo, estamos colocando a Nuestro Padre Celestial en primer lugar.",
+            },
+            {
+              texto: "me ayuda a ser mejor que los demás",
+              correcta: false,
+              explicacion: "Asistir al Templo me ayuda a ser más como Jesús, no para ser mejor que los demás.",
+            },
+            {
+              texto: "si asisto al templo me libero de otras obligaciones",
+              correcta: false,
+              explicacion: "asistir al Templo es parte de... Perseverar hasta el fin"
+            }
+          ]
+        }
+      },
+    };
+
+    const selectTema = document.getElementById("select-tema");
+    const btnMostrar = document.getElementById("btn-mostrar");
+
+    const tituloTemaEl = document.getElementById("titulo-tema");
+    const versoTemaEl = document.getElementById("verso-tema");
+    const resumenTemaEl = document.getElementById("resumen-tema");
+    const ilustracionTextoEl = document.getElementById("ilustracion-texto");
+    const preguntaConversacionEl = document.getElementById("pregunta-conversacion");
+    const retoSemanaEl = document.getElementById("reto-semana");
+
+    const minijuegoPreguntaEl = document.getElementById("minijuego-pregunta");
+    const minijuegoOpcionesEl = document.getElementById("minijuego-opciones");
+    const minijuegoFeedbackEl = document.getElementById("minijuego-feedback");
+
+    function mostrarTema(id) {
+      const tema = temas[id];
+      if (!tema) return;
+
+      // Lado lección
+      tituloTemaEl.textContent = tema.titulo;
+      versoTemaEl.textContent = tema.versiculo;
+      resumenTemaEl.textContent = tema.resumen;
+      ilustracionTextoEl.textContent = tema.ilustracion;
+      preguntaConversacionEl.textContent = tema.conversacion;
+
+      retoSemanaEl.innerHTML = "";
+      tema.reto.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        retoSemanaEl.appendChild(li);
+      });
+
+      // Minijuego
+      minijuegoPreguntaEl.textContent = tema.juego.pregunta;
+      minijuegoOpcionesEl.innerHTML = "";
+      minijuegoFeedbackEl.style.display = "none";
+
+      tema.juego.opciones.forEach((opcion, index) => {
+        const btn = document.createElement("button");
+        btn.className = "opcion-btn";
+        btn.textContent = opcion.texto;
+        btn.dataset.index = index;
+        btn.addEventListener("click", () => manejarRespuesta(id, index));
+        minijuegoOpcionesEl.appendChild(btn);
+      });
+    }
+
+    function manejarRespuesta(idTema, indiceOpcion) {
+      const tema = temas[idTema];
+      const opciones = tema.juego.opciones;
+      const opcionElegida = opciones[indiceOpcion];
+
+      const indiceCorrecto = opciones.findIndex(o => o.correcta);
+
+      const botones = minijuegoOpcionesEl.querySelectorAll(".opcion-btn");
+      botones.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === indiceCorrecto) {
+          btn.classList.add("opcion-correcta");
+        }
+        if (i === indiceOpcion && !opcionElegida.correcta) {
+          btn.classList.add("opcion-incorrecta");
+        }
+      });
+
+      minijuegoFeedbackEl.style.display = "block";
+      if (opcionElegida.correcta) {
+        minijuegoFeedbackEl.className = "feedback ok";
+        minijuegoFeedbackEl.textContent = "¡Muy bien! " + opcionElegida.explicacion;
+      } else {
+        minijuegoFeedbackEl.className = "feedback error";
+        minijuegoFeedbackEl.textContent = opcionElegida.explicacion;
+      }
+    }
+
+    btnMostrar.addEventListener("click", () => {
+      mostrarTema(selectTema.value);
+    });
+
+    // Mostrar tema inicial al cargar
+    mostrarTema(selectTema.value);
+  </script>
+</body>
+</html>

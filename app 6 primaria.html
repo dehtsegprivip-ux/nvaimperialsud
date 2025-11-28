@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de actividades - Noche de Hogar / Primaria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef; /* mismo estilo general de la portada */
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 0;
+      padding: 18px 18px 24px;
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Menú superior */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(185, 155, 3, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarjeta h2 span.icono {
+      font-size: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    select,
+    input[type="number"],
+    input[type="range"] {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+
+    .fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    .fila span.valor {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nota-pequena {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .lista-actividades {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .actividad {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .act-titulo {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .act-etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .chip-tiempo {
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .act-seccion {
+      margin-top: 4px;
+    }
+
+    .act-seccion-titulo {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: #111827;
+    }
+
+    .act-texto {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .sin-actividades {
+      font-size: 0.9rem;
+      color: #6b7280;
+      text-align: center;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Generador de actividades – Noche de Hogar / Primaria</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de la Primaria">
+      <a href="index.html">Inicio</a>
+      <a href="app 1 primaria.html">App 1</a>
+      <a href="app 2 primaria.html">App 2</a>
+      <a href="app 3 primaria.html">App 3</a>
+      <a href="app 4 primaria.html">App 4</a>
+      <a href="app 5 primaria.html">App 5</a>
+      <a href="app 6 primaria.html" class="active">App 6</a>
+      <a href="app 7 primaria.html">App 7</a>
+      <a href="app 8 primaria.html">App 8</a>
+      <a href="app 9 primaria.html">App 9</a>
+      <a href="app 10 primaria.html">Artículos de Fe</a>
+    </nav>
+
+    <p class="descripcion">
+      Elige el tipo de reunión, el enfoque y el tiempo disponible.  
+      La app te sugiere ideas simples que puedes adaptar a tu familia o clase.
+    </p>
+
+    <div class="grid">
+      <!-- Izquierda: filtros -->
+      <div>
+        <div class="tarjeta">
+          <h2><span class="icono">⚙️</span>Configuración</h2>
+
+          <label for="tipo-reunion">Tipo de reunión</label>
+          <select id="tipo-reunion">
+            <option value="fhe">Noche de hogar</option>
+            <option value="primaria">Clase de Primaria</option>
+            <option value="corto">Momento familiar corto (10–15 min)</option>
+          </select>
+
+          <label for="enfoque">Enfoque principal</label>
+          <select id="enfoque">
+            <option value="jesus">Jesús</option>
+            <option value="escrituras">Escrituras</option>
+            <option value="oracion">Oración</option>
+            <option value="servicio">Servicio / bondad</option>
+            <option value="familia">Familia / amor en el hogar</option>
+            <option value="gratitud">Gratitud</option>
+          </select>
+
+          <label for="num-ninos">Número aproximado de niños</label>
+          <input type="number" id="num-ninos" min="1" max="20" value="3">
+
+          <label for="duracion">Duración estimada</label>
+          <div class="fila">
+            <input type="range" id="duracion" min="10" max="40" step="5" value="20">
+            <span><span class="valor" id="duracion-valor">20</span> minutos</span>
+          </div>
+
+          <div class="fila-botones">
+            <button class="btn-primario" id="btn-generar">Generar ideas</button>
+            <button class="btn-secundario" id="btn-otra">Otra combinación</button>
+          </div>
+
+          <p class="nota-pequena">
+            Consejo: usa las ideas como base y agrega tus himnos favoritos, experiencias familiares o
+            historias de tu propia vida.
+          </p>
+        </div>
+      </div>
+
+      <!-- Derecha: actividades sugeridas -->
+      <div>
+        <div class="tarjeta">
+          <h2><span class="icono">💡</span>Actividades sugeridas</h2>
+          <div id="lista-actividades" class="lista-actividades">
+            <!-- Actividades aquí -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const actividades = [
+      // NOCHE DE HOGAR - JESÚS
+      {
+        id: "fhe-jesus-1",
+        tipo: "fhe",
+        enfoque: "jesus",
+        minMin: 15,
+        maxMin: 30,
+        titulo: "Seguir las huellas de Jesús",
+        apertura: "Canto sobre Jesús (por ejemplo, uno del cancionero de niños) + oración de un niño.",
+        actividad: "En una hoja, dibujen huellas grandes de pies. En cada huella escriban algo que Jesús hacía (amar, perdonar, ayudar, orar). Luego caminen sobre las huellas leyendo en voz alta y contando ejemplos de la familia.",
+        juego: "Juego rápido: El adulto dice una acción (pegar, ayudar, gritar, compartir) y los niños levantan el pulgar si creen que es algo que haría Jesús.",
+        materiales: "Hojas, lápices o marcadores, cinta para pegar huellas en el piso.",
+        escritura: "Escoge un versículo corto sobre seguir a Jesús (puede ser uno que ya estén memorizando).",
+        pregunta: "¿Qué huella de Jesús quieres seguir esta semana?"
+      },
+      {
+        id: "fhe-jesus-2",
+        tipo: "fhe",
+        enfoque: "jesus",
+        minMin: 10,
+        maxMin: 20,
+        titulo: "Jesús calma las tormentas",
+        apertura: "Canto tranquilo + oración.",
+        actividad: "En familia, hablen de cosas que dan miedo o ponen tristes a los niños. Cuenten la historia de Jesús calmando la tormenta (con dibujos o gestos simples).",
+        juego: "Hagan 'tormentas' con las manos (sonidos suaves en la mesa, viento con la boca) y luego todos se quedan muy quietos cuando alguien dice: “¡Paz, cálmate!”.",
+        materiales: "Opcional: hojas para dibujar un barco y olas.",
+        escritura: "Un versículo de la historia de la tormenta (resumen o cita).",
+        pregunta: "¿Cómo puede Jesús traer paz a tu corazón cuando estás asustado o triste?"
+      },
+
+      // PRIMARIA - ESCRITURAS
+      {
+        id: "primaria-escr-1",
+        tipo: "primaria",
+        enfoque: "escrituras",
+        minMin: 15,
+        maxMin: 25,
+        titulo: "Tesoro escondido de las Escrituras",
+        apertura: "Canto de las Escrituras + oración.",
+        actividad: "Esconde pequeños papeles con referencias o frases simples de Escrituras por la sala. Los niños buscan los 'tesoros' y luego cada uno lee (o el maestro lee) lo que encontró.",
+        juego: "Pide a los niños que, con mímica, representen una historia corta (Nefi construyendo un barco, Daniel en el foso, etc.) y que los otros adivinen.",
+        materiales: "Papeles pequeños, cinta si quieres pegarlos.",
+        escritura: "Una Escritura base sobre la importancia de la palabra de Dios.",
+        pregunta: "¿Por qué las Escrituras son un tesoro para ti?"
+      },
+      {
+        id: "primaria-escr-2",
+        tipo: "primaria",
+        enfoque: "escrituras",
+        minMin: 10,
+        maxMin: 20,
+        titulo: "Rompecabezas de versículo",
+        apertura: "Oración + repaso de un versículo anterior.",
+        actividad: "Escribe un versículo corto en tiras de papel (una o dos palabras por tira). Desordénalas y deja que los niños armen el versículo en el orden correcto.",
+        juego: "Una vez armado, lean todos juntos, luego den vuelta algunas tiras y vean si aún pueden decirlo de memoria.",
+        materiales: "Papel, tijeras, lápiz o impresora.",
+        escritura: "El versículo que están aprendiendo esta semana.",
+        pregunta: "¿Qué parte del versículo te gusta más y por qué?"
+      },
+
+      // ORACIÓN (familia o primaria)
+      {
+        id: "fhe-oracion-1",
+        tipo: "fhe",
+        enfoque: "oracion",
+        minMin: 15,
+        maxMin: 25,
+        titulo: "Mi cartel de oración",
+        apertura: "Hablar brevemente de cómo oramos y a quién oramos + oración.",
+        actividad: "Cada niño hace un pequeño cartel con dibujos de cosas por las que quiere orar (familia, amigos, enfermos, comida, etc.). Pueden colgarlo cerca de su cama.",
+        juego: "Juego 'agradezco por…': Se lanzan una pelota suave; quien la recibe debe decir algo nuevo por lo que da gracias.",
+        materiales: "Hojas, lápices/colores, cinta adhesiva.",
+        escritura: "Un versículo corto sobre orar siempre o dar gracias a Dios.",
+        pregunta: "¿Cuál fue la última oración que sentiste que Dios escuchó?"
+      },
+      {
+        id: "primaria-oracion-1",
+        tipo: "primaria",
+        enfoque: "oracion",
+        minMin: 10,
+        maxMin: 20,
+        titulo: "Cadena de oración",
+        apertura: "Oración breve y reverente.",
+        actividad: "Formen un círculo. Cada niño dice una cosa por la que quiere dar gracias y una por la que quiere pedir ayuda. El maestro ofrece una oración incluyendo varias de las cosas mencionadas.",
+        juego: "Si hay tiempo, jueguen a 'Teléfono agradecido': susurrar “Estoy agradecido por…” y ver cómo llega la frase al final del círculo.",
+        materiales: "Ninguno, opcional papel y lápiz para anotar pedidos especiales.",
+        escritura: "Una Escritura sencilla sobre orar con fe.",
+        pregunta: "¿Cómo te sientes cuando oras de corazón?"
+      },
+
+      // SERVICIO / BONDAD
+      {
+        id: "familia-servicio-1",
+        tipo: "fhe",
+        enfoque: "servicio",
+        minMin: 20,
+        maxMin: 40,
+        titulo: "Misión secreta de bondad",
+        apertura: "Canto alegre + oración.",
+        actividad: "Planeen en familia 'misiones secretas de bondad' para la semana (poner un dibujo en la puerta de un vecino, ayudar a alguien en casa sin decir nada, etc.). Cada uno elige una misión.",
+        juego: "Hagan tarjetas con ideas de servicio y sorteén al azar. Pueden dibujar un pequeño escudo de 'agentes de Jesús'.",
+        materiales: "Papeles, colores, tijeras.",
+        escritura: "Un versículo sobre servir a los demás.",
+        pregunta: "¿Cómo crees que se siente Jesús cuando ayudas a otra persona?"
+      },
+      {
+        id: "primaria-servicio-1",
+        tipo: "primaria",
+        enfoque: "servicio",
+        minMin: 10,
+        maxMin: 20,
+        titulo: "Manos que ayudan",
+        apertura: "Canto sobre servir + oración.",
+        actividad: "Los niños trazan la silueta de su mano en un papel. Dentro escriben o dibujan una forma de ayudar en casa, en la escuela o en la Iglesia.",
+        juego: "Pidan voluntarios para compartir una de sus ideas y representarla con mímica para que otros adivinen.",
+        materiales: "Hojas, lápices, colores.",
+        escritura: "Una Escritura sobre servir a Dios al servir a los demás.",
+        pregunta: "¿Quién necesita hoy tus 'manos que ayudan'?"
+      },
+
+      // FAMILIA / GRATITUD
+      {
+        id: "familia-gratitud-1",
+        tipo: "fhe",
+        enfoque: "gratitud",
+        minMin: 15,
+        maxMin: 30,
+        titulo: "Frasco de gratitud familiar",
+        apertura: "Oración de agradecimiento.",
+        actividad: "Pongan un frasco en la mesa. Cada miembro escribe en papelitos cosas por las que da gracias y los mete en el frasco. Lean algunos en voz alta.",
+        juego: "Juego rápido: decir cosas por las que están agradecidos siguiendo el orden del abecedario (A: amigos, B: Biblia, etc.).",
+        materiales: "Frasco, papeles, lápiz.",
+        escritura: "Una Escritura sobre dar gracias en todo.",
+        pregunta: "¿Cómo cambia tu día cuando piensas en cosas por las que estás agradecido?"
+      },
+      {
+        id: "familia-jesus-1",
+        tipo: "corto",
+        enfoque: "familia",
+        minMin: 10,
+        maxMin: 15,
+        titulo: "Jesús en mi hogar",
+        apertura: "Oración breve.",
+        actividad: "En círculo, cada uno termina la frase: “Nuestro hogar se parece más al de Jesús cuando…”. Un adulto anota las ideas.",
+        juego: "Elegir una de las ideas y representar cómo sería (por ejemplo, hablar con amabilidad, ayudar con la mesa, etc.).",
+        materiales: "Papel y lápiz (opcional).",
+        escritura: "Una breve cita o pensamiento sobre el amor en la familia.",
+        pregunta: "¿Qué idea te gustaría poner en práctica hoy mismo en nuestro hogar?"
+      }
+    ];
+
+    const tipoReunionEl = document.getElementById("tipo-reunion");
+    const enfoqueEl = document.getElementById("enfoque");
+    const numNinosEl = document.getElementById("num-ninos");
+    const duracionEl = document.getElementById("duracion");
+    const duracionValorEl = document.getElementById("duracion-valor");
+    const btnGenerar = document.getElementById("btn-generar");
+    const btnOtra = document.getElementById("btn-otra");
+    const listaActividadesEl = document.getElementById("lista-actividades");
+
+    duracionEl.addEventListener("input", () => {
+      duracionValorEl.textContent = duracionEl.value;
+    });
+
+    function filtrarActividades() {
+      const tipo = tipoReunionEl.value;
+      const enfoque = enfoqueEl.value;
+      const dur = parseInt(duracionEl.value, 10);
+
+      return actividades.filter(act => {
+        const coincideTipo =
+          act.tipo === tipo ||
+          (tipo === "corto" && act.minMin <= 15) ||
+          (tipo === "fhe" && (act.tipo === "fhe" || act.tipo === "familia")) ||
+          (tipo === "primaria" && act.tipo === "primaria");
+
+        const coincideEnfoque = act.enfoque === enfoque;
+
+        const coincideTiempo = dur >= act.minMin - 5 && dur <= act.maxMin + 5;
+
+        return coincideTipo && coincideEnfoque && coincideTiempo;
+      });
+    }
+
+    function mezclar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function tipoEtiqueta(tipo) {
+      if (tipo === "fhe" || tipo === "familia") return "Noche de Hogar / Familia";
+      if (tipo === "corto") return "Momento corto";
+      if (tipo === "primaria") return "Clase de Primaria";
+      return "Actividad";
+    }
+
+    function enfoqueEtiqueta(enfoque) {
+      switch (enfoque) {
+        case "jesus": return "Jesús";
+        case "escrituras": return "Escrituras";
+        case "oracion": return "Oración";
+        case "servicio": return "Servicio / bondad";
+        case "familia": return "Familia";
+        case "gratitud": return "Gratitud";
+        default: return "Evangelio";
+      }
+    }
+
+    function crearSeccion(titulo, texto) {
+      const cont = document.createElement("div");
+      cont.className = "act-seccion";
+
+      const t = document.createElement("div");
+      t.className = "act-seccion-titulo";
+      t.textContent = titulo;
+
+      const p = document.createElement("div");
+      p.className = "act-texto";
+      p.textContent = texto;
+
+      cont.appendChild(t);
+      cont.appendChild(p);
+      return cont;
+    }
+
+    function renderActividades() {
+      const candidatas = filtrarActividades();
+      listaActividadesEl.innerHTML = "";
+
+      if (candidatas.length === 0) {
+        const div = document.createElement("div");
+        div.className = "sin-actividades";
+        div.textContent = "No encontré una combinación exacta, pero puedes cambiar el enfoque o la duración y volver a intentar.";
+        listaActividadesEl.appendChild(div);
+        return;
+      }
+
+      const seleccionadas = mezclar(candidatas).slice(0, 2);
+      const numNinos = parseInt(numNinosEl.value || "1", 10);
+
+      seleccionadas.forEach(act => {
+        const card = document.createElement("div");
+        card.className = "actividad";
+
+        const titulo = document.createElement("div");
+        titulo.className = "act-titulo";
+        titulo.textContent = act.titulo;
+
+        const etiquetas = document.createElement("div");
+        etiquetas.className = "act-etiquetas";
+
+        const chipTipo = document.createElement("span");
+        chipTipo.className = "chip";
+        chipTipo.textContent = tipoEtiqueta(act.tipo);
+
+        const chipEnfoque = document.createElement("span");
+        chipEnfoque.className = "chip";
+        chipEnfoque.textContent = "Enfoque: " + enfoqueEtiqueta(act.enfoque);
+
+        const chipTiempo = document.createElement("span");
+        chipTiempo.className = "chip chip-tiempo";
+        chipTiempo.textContent = `${act.minMin}–${act.maxMin} min (aprox.)`;
+
+        const chipNinos = document.createElement("span");
+        chipNinos.className = "chip";
+        chipNinos.textContent = `Pensado para ~${numNinos} niño(s)`;
+
+        etiquetas.appendChild(chipTipo);
+        etiquetas.appendChild(chipEnfoque);
+        etiquetas.appendChild(chipTiempo);
+        etiquetas.appendChild(chipNinos);
+
+        card.appendChild(titulo);
+        card.appendChild(etiquetas);
+
+        card.appendChild(crearSeccion("Apertura", act.apertura));
+        card.appendChild(crearSeccion("Actividad principal", act.actividad));
+        card.appendChild(crearSeccion("Juego / dinámica", act.juego));
+        card.appendChild(crearSeccion("Materiales", act.materiales));
+        card.appendChild(crearSeccion("Escritura sugerida", act.escritura));
+        card.appendChild(crearSeccion("Pregunta para conversar", act.pregunta));
+
+        listaActividadesEl.appendChild(card);
+      });
+    }
+
+    btnGenerar.addEventListener("click", () => {
+      renderActividades();
+    });
+
+    btnOtra.addEventListener("click", () => {
+      renderActividades();
+    });
+
+    duracionEl.addEventListener("input", () => {
+      duracionValorEl.textContent = duracionEl.value;
+    });
+
+    // Mostrar algo al inicio
+    renderActividades();
+  </script>
+</body>
+</html>

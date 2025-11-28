@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preparar asignaciones de la Primaria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef;
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      padding: 20px 18px 24px;
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    /* Menú superior (igual que en las otras apps) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(109, 5, 237, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarjeta h2 span.icono {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: #e0f2fe;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lista-asignaciones {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .asignacion-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .asignacion-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .asignacion-nombre {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .asignacion-detalle {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .asignacion-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip-tipo {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .tag-seleccionada {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ecfeff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .tag-seleccionada span {
+      font-weight: 600;
+    }
+
+    .texto-practica {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #1f2937;
+      color: #e5e7eb;
+      font-size: 1rem;
+      min-height: 90px;
+      white-space: pre-wrap;
+    }
+
+    .texto-practica.oculto {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    .barra-practica {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .cronometro {
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 1.1rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0f172a;
+    }
+
+    .nota-pequena {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .resultado-tiempo {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor" aria-labelledby="titulo-principal">
+    <header>
+      <h1 id="titulo-principal">Preparar asignaciones de la Primaria</h1>
+
+      <!-- Menú -->
+      <nav class="top-tabs" aria-label="Menú de actividades de primaria">
+        <a href="index.html">Inicio</a>
+        <a href="app 1 primaria.html">App 1</a>
+        <a href="app 2 primaria.html">App 2</a>
+        <a href="app 3 primaria.html">App 3</a>
+        <a href="app 4 primaria.html" class="active">App 4</a>
+        <a href="app 5 primaria.html">App 5</a>
+        <a href="app 6 primaria.html">App 6</a>
+        <a href="app 7 primaria.html">App 7</a>
+        <a href="app 8 primaria.html">App 8</a>
+        <a href="app 9 primaria.html">App 9</a>
+        <a href="app 10 primaria.html">Artículos de Fe</a>
+      </nav>
+    </header>
+
+    <p class="descripcion">
+      Registra la asignación de tu niño o niña, guárdala y practica el versículo o discurso con el cronómetro.
+    </p>
+
+    <div class="grid">
+      <!-- Izquierda: registro y lista -->
+      <div>
+        <section class="tarjeta" aria-labelledby="titulo-nueva-asignacion">
+          <h2 id="titulo-nueva-asignacion"><span class="icono">✏️</span>Nueva asignación</h2>
+          <form id="form-asignacion">
+            <label for="nombre-nino">Nombre del niño/niña</label>
+            <input type="text" id="nombre-nino" placeholder="Ejemplo: Sofía, Mateo..." required />
+
+            <label for="tipo-asignacion">Tipo de asignación</label>
+            <select id="tipo-asignacion">
+              <option value="versiculo">Versículo</option>
+              <option value="discurso">Discurso corto</option>
+              <option value="pensamiento">Pensamiento / testimonio</option>
+              <option value="oracion">Oración</option>
+            </select>
+
+            <label for="fecha-asignacion">Fecha (día de la asignación)</label>
+            <input type="date" id="fecha-asignacion" />
+
+            <label for="tema-asignacion">Tema o título (opcional)</label>
+            <input type="text" id="tema-asignacion" placeholder="Ejemplo: Fe, Oración, Jesucristo..." />
+
+            <label for="texto-asignacion">Texto para practicar</label>
+            <textarea
+              id="texto-asignacion"
+              placeholder="Escribe aquí el versículo o el discurso del niño."
+              required
+            ></textarea>
+
+            <div class="fila-botones">
+              <button type="submit" class="btn-primario">Guardar asignación</button>
+              <button type="button" id="btn-limpiar-form" class="btn-secundario">Limpiar formulario</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-asignaciones-guardadas">
+          <h2 id="titulo-asignaciones-guardadas"><span class="icono">📋</span>Asignaciones guardadas</h2>
+          <div class="lista-asignaciones" id="lista-asignaciones">
+            <!-- Items aquí -->
+          </div>
+          <p class="nota-pequena">
+            Las asignaciones se guardan solo en este navegador (localmente).  
+            Puedes borrar una cuando ya haya pasado.
+          </p>
+        </section>
+      </div>
+
+      <!-- Derecha: área de práctica -->
+      <div>
+        <section class="tarjeta" aria-labelledby="titulo-area-practica">
+          <h2 id="titulo-area-practica"><span class="icono">🎤</span>Área de práctica</h2>
+          <div id="tag-seleccionada" class="tag-seleccionada" style="display:none;">
+            Practicando: <span></span>
+          </div>
+
+          <div class="texto-practica" id="texto-practica">
+            Elige una asignación de la lista para practicar.
+          </div>
+
+          <div class="barra-practica">
+            <button class="btn-secundario" id="btn-toggle-texto" disabled>Ocultar texto</button>
+            <button class="btn-primario" id="btn-cronometro" disabled>Iniciar cronómetro</button>
+            <span class="cronometro" id="cronometro">00:00</span>
+          </div>
+
+          <div class="resultado-tiempo" id="resultado-tiempo"></div>
+
+          <label for="notas-mejora" style="margin-top:12px;">
+            Notas para mejorar (respirar, mirar al frente, hablar fuerte, etc.)
+          </label>
+          <textarea
+            id="notas-mejora"
+            placeholder="Escribe aquí sugerencias para la próxima vez (para ti o para el niño)."
+          ></textarea>
+
+          <p class="nota-pequena">
+            Idea: mide cuánto dura el discurso, ajústalo si es muy largo o muy corto,  
+            y practica con el texto oculto para que lo vaya recordando.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "primaria_asignaciones_v1";
+
+    const formAsignacion = document.getElementById("form-asignacion");
+    const nombreInput = document.getElementById("nombre-nino");
+    const tipoInput = document.getElementById("tipo-asignacion");
+    const fechaInput = document.getElementById("fecha-asignacion");
+    const temaInput = document.getElementById("tema-asignacion");
+    const textoInput = document.getElementById("texto-asignacion");
+    const btnLimpiarForm = document.getElementById("btn-limpiar-form");
+
+    const listaAsignacionesEl = document.getElementById("lista-asignaciones");
+
+    const tagSeleccionadaEl = document.getElementById("tag-seleccionada");
+    const tagSeleccionadaTexto = tagSeleccionadaEl.querySelector("span");
+    const textoPracticaEl = document.getElementById("texto-practica");
+    const btnToggleTexto = document.getElementById("btn-toggle-texto");
+    const btnCronometro = document.getElementById("btn-cronometro");
+    const cronometroEl = document.getElementById("cronometro");
+    const resultadoTiempoEl = document.getElementById("resultado-tiempo");
+    const notasMejoraEl = document.getElementById("notas-mejora");
+
+    let asignaciones = [];
+    let asignacionActualId = null;
+
+    let timerId = null;
+    let startTime = null;
+    let elapsedMs = 0;
+
+    function cargarAsignaciones() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        asignaciones = data ? JSON.parse(data) : [];
+      } catch (e) {
+        asignaciones = [];
+      }
+    }
+
+    function guardarAsignaciones() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(asignaciones));
+    }
+
+    function formatearFecha(iso) {
+      if (!iso) return "Sin fecha";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function obtenerEtiquetaTipo(tipo) {
+      switch (tipo) {
+        case "versiculo":
+          return "Versículo";
+        case "discurso":
+          return "Discurso corto";
+        case "pensamiento":
+          return "Pensamiento / testimonio";
+        case "oracion":
+          return "Oración";
+        default:
+          return "Asignación";
+      }
+    }
+
+    function renderAsignaciones() {
+      listaAsignacionesEl.innerHTML = "";
+
+      if (asignaciones.length === 0) {
+        const div = document.createElement("div");
+        div.style.fontSize = "0.9rem";
+        div.style.color = "#6b7280";
+        div.style.textAlign = "center";
+        div.textContent = "No hay asignaciones guardadas. Crea una con el formulario de arriba.";
+        listaAsignacionesEl.appendChild(div);
+        return;
+      }
+
+      const ordenadas = asignaciones.slice().sort((a, b) => {
+        const fa = a.fecha || "";
+        const fb = b.fecha || "";
+        return fa.localeCompare(fb);
+      });
+
+      ordenadas.forEach((asig) => {
+        const item = document.createElement("div");
+        item.className = "asignacion-item";
+        item.dataset.id = asig.id;
+
+        const info = document.createElement("div");
+        info.className = "asignacion-info";
+
+        const nombre = document.createElement("div");
+        nombre.className = "asignacion-nombre";
+        nombre.textContent = asig.nombre || "Sin nombre";
+
+        const detalle = document.createElement("div");
+        detalle.className = "asignacion-detalle";
+        const fechaTxt = formatearFecha(asig.fecha);
+        const temaTxt = asig.tema ? ` · Tema: ${asig.tema}` : "";
+        detalle.textContent = `${fechaTxt}${temaTxt}`;
+
+        const chipTipo = document.createElement("span");
+        chipTipo.className = "chip-tipo";
+        chipTipo.textContent = obtenerEtiquetaTipo(asig.tipo);
+
+        info.appendChild(nombre);
+        info.appendChild(detalle);
+        info.appendChild(chipTipo);
+
+        const botones = document.createElement("div");
+        botones.className = "asignacion-botones";
+
+        const btnPracticar = document.createElement("button");
+        btnPracticar.className = "btn-secundario";
+        btnPracticar.textContent = "Practicar";
+        btnPracticar.addEventListener("click", () => seleccionarAsignacion(asig.id));
+
+        const btnBorrar = document.createElement("button");
+        btnBorrar.className = "btn-secundario";
+        btnBorrar.style.fontSize = "0.75rem";
+        btnBorrar.textContent = "Borrar";
+        btnBorrar.addEventListener("click", () => borrarAsignacion(asig.id));
+
+        botones.appendChild(btnPracticar);
+        botones.appendChild(btnBorrar);
+
+        item.appendChild(info);
+        item.appendChild(botones);
+
+        listaAsignacionesEl.appendChild(item);
+      });
+    }
+
+    function limpiarFormulario() {
+      nombreInput.value = "";
+      tipoInput.value = "versiculo";
+      fechaInput.value = "";
+      temaInput.value = "";
+      textoInput.value = "";
+    }
+
+    function seleccionarAsignacion(id) {
+      const asig = asignaciones.find((a) => a.id === id);
+      if (!asig) return;
+
+      asignacionActualId = id;
+      textoPracticaEl.textContent = asig.texto;
+      textoPracticaEl.classList.remove("oculto");
+      btnToggleTexto.textContent = "Ocultar texto";
+      btnToggleTexto.disabled = false;
+      btnCronometro.disabled = false;
+      resultadoTiempoEl.textContent = "";
+      notasMejoraEl.value = "";
+
+      tagSeleccionadaEl.style.display = "inline-flex";
+      const tipoEtiqueta = obtenerEtiquetaTipo(asig.tipo);
+      tagSeleccionadaTexto.textContent = `${asig.nombre || "Sin nombre"} · ${tipoEtiqueta} · ${formatearFecha(
+        asig.fecha
+      )}`;
+
+      detenerCronometro();
+      elapsedMs = 0;
+      actualizarCronometro(0);
+    }
+
+    function borrarAsignacion(id) {
+      if (!confirm("¿Seguro que quieres borrar esta asignación?")) return;
+      asignaciones = asignaciones.filter((a) => a.id !== id);
+      guardarAsignaciones();
+      renderAsignaciones();
+
+      if (asignacionActualId === id) {
+        asignacionActualId = null;
+        textoPracticaEl.textContent = "Elige una asignación de la lista para practicar.";
+        textoPracticaEl.classList.remove("oculto");
+        btnToggleTexto.disabled = true;
+        btnCronometro.disabled = true;
+        tagSeleccionadaEl.style.display = "none";
+        detenerCronometro();
+        elapsedMs = 0;
+        actualizarCronometro(0);
+        resultadoTiempoEl.textContent = "";
+      }
+    }
+
+    function actualizarCronometro(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const min = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const sec = String(totalSec % 60).padStart(2, "0");
+      cronometroEl.textContent = `${min}:${sec}`;
+    }
+
+    function iniciarCronometro() {
+      if (timerId) return;
+      startTime = performance.now() - elapsedMs;
+      timerId = setInterval(() => {
+        const ahora = performance.now();
+        elapsedMs = ahora - startTime;
+        actualizarCronometro(elapsedMs);
+      }, 200);
+      btnCronometro.textContent = "Detener cronómetro";
+      resultadoTiempoEl.textContent = "";
+    }
+
+    function detenerCronometro() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      btnCronometro.textContent = "Iniciar cronómetro";
+    }
+
+    // Eventos
+    formAsignacion.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = nombreInput.value.trim();
+      const tipo = tipoInput.value;
+      const fecha = fechaInput.value;
+      const tema = temaInput.value.trim();
+      const texto = textoInput.value.trim();
+
+      if (!nombre || !texto) return;
+
+      const nueva = {
+        id: Date.now(),
+        nombre,
+        tipo,
+        fecha,
+        tema,
+        texto
+      };
+
+      asignaciones.push(nueva);
+      guardarAsignaciones();
+      renderAsignaciones();
+      limpiarFormulario();
+      alert("Asignación guardada. Ahora puedes practicarla desde la lista.");
+    });
+
+    btnLimpiarForm.addEventListener("click", () => {
+      limpiarFormulario();
+    });
+
+    btnToggleTexto.addEventListener("click", () => {
+      if (!asignacionActualId) return;
+      const oculto = textoPracticaEl.classList.toggle("oculto");
+      btnToggleTexto.textContent = oculto ? "Mostrar texto" : "Ocultar texto";
+    });
+
+    btnCronometro.addEventListener("click", () => {
+      if (!asignacionActualId) return;
+      if (timerId) {
+        detenerCronometro();
+        const totalSec = Math.floor(elapsedMs / 1000);
+        resultadoTiempoEl.textContent = `Duración aproximada: ${totalSec} segundo(s). Ajusta el texto si es muy largo o muy corto.`;
+      } else {
+        elapsedMs = 0;
+        iniciarCronometro();
+      }
+    });
+
+    // Inicializar
+    cargarAsignaciones();
+    renderAsignaciones();
+    btnToggleTexto.disabled = true;
+    btnCronometro.disabled = true;
+    actualizarCronometro(0);
+  </script>
+</body>
+</html>

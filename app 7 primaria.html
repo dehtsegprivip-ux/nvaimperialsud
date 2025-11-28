@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca visual - Primaria / Noche de Hogar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef;
+      margin: 0;
+      padding: 10px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 20px 18px 24px;
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    /* Menú superior (igual que Apps anteriores) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(115, 146, 183, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .barra-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filtro-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #111827;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15;
+    }
+
+    .filtro-btn:hover {
+      background: #d1d5db;
+    }
+
+    .filtro-btn.activo {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    }
+
+    .buscador {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .buscador input {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      font-size: 0.86rem;
+      min-width: 200px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+    .barra-controles {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .buscador {
+      justify-content: flex-start;
+    }
+   }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      cursor: default;
+      transition:
+       box-shadow 0.15s,
+       transform 0.1s, 
+       border-color 0.15s, 
+       background 0.15s;
+    }
+
+    .tarjeta:hover {
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      transform: translateY(-1px);
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .tarjeta-cabecera {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icono {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: #e0f2fe;
+    }
+
+    .titulo {
+      font-weight: 600;
+      color: #111827;
+      font-size: 0.95rem;
+    }
+
+    .categoria {
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .descripcion-card {
+      font-size: 0.87rem;
+      color: #374151;
+    }
+
+    .seccion {
+      margin-top: 4px;
+    }
+
+    .seccion-titulo {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .seccion-texto {
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .nota {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #f9fafb;
+      text-align: center;
+    }
+
+    .sin-resultados {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b7280;
+      padding: 16px 0;
+    }
+
+    /* Icono a la derecha SOLO en la tarjeta 'Familia reunida' */
+    .tarjeta[data-id="familia.reunida"] .tarjeta-cabecera {
+      flex-direction: row-reverse; /* texto a la izquierda, icono a la derecha */
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor" aria-labelledby="titulo-principal">
+    <header>
+    <h1 id="titulo-principal">Biblioteca visual – Primaria / Noche de Hogar</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de primaria">
+    <a href="index.html">Inicio</a>
+        <a href="app 1 primaria.html">App 1</a>
+        <a href="app 2 primaria.html">App 2</a>
+        <a href="app 3 primaria.html">App 3</a>
+        <a href="app 4 primaria.html">App 4</a>
+        <a href="app 5 primaria.html">App 5</a>
+        <a href="app 6 primaria.html">App 6</a>
+        <a href="app 7 primaria.html" class="active">App 7</a>
+        <a href="app 8 primaria.html">App 8</a>
+        <a href="app 9 primaria.html">App 9</a>
+        <a href="app 10 primaria.html">Artículos de Fe</a>
+      </nav>
+    </header>
+
+    <p class="descripcion">
+      Elige una imagen simbólica (mental) para ayudar a los niños a entender una idea del Evangelio,
+      hacer preguntas y contar historias.
+    </p>
+
+    <section class="barra-controles" aria-label="Filtros y búsqueda de tarjetas">
+      <div class="filtros">
+        <button class="filtro-btn activo" data-cat="todos">Todos</button>
+        <button class="filtro-btn" data-cat="jesus">Jesús</button>
+        <button class="filtro-btn" data-cat="escrituras">Escrituras</button>
+        <button class="filtro-btn" data-cat="oracion">Oración</button>
+        <button class="filtro-btn" data-cat="servicio">Servicio / bondad</button>
+        <button class="filtro-btn" data-cat="familia">Familia</button>
+        <button class="filtro-btn" data-cat="templo">Templos / convenios</button>
+        <button class="filtro-btn" data-cat="naturaleza">Naturaleza</button>
+      </div>
+
+      <div class="buscador">
+        <span>Buscar:</span>
+        <input
+         type="text" 
+         id="buscador-input" 
+         placeholder="Ej: luz, tormenta, manos, corazón..."
+         aria-label="Buscar por palabra clave"
+         />
+      </div>
+      <div class="tarjeta" data-id="familia-reunida"></div>
+    </section>
+
+    <section id="grid-tarjetas" class="grid" aria-label="tarjetas de ideas visuales">
+      <!-- Tarjetas aquí -->
+    </section>
+
+    <p class="nota">
+      Puedes usar estas ideas con dibujos en papel, fotos, láminas del cuadernillo de la Iglesia
+      o simplemente invitando a los niños a imaginar la escena en su mente. 🎨
+    </p>
+  </main>
+
+  <script>
+    const tarjetas = [
+      {
+        id: "luz-vela",
+        icono: "🕯️",
+        titulo: "Luz / vela encendida",
+        categoria: "jesus",
+        descripcion: "Jesús como luz del mundo y nuestra luz interior cuando hacemos lo correcto.",
+        ideasUso: "Muestra una vela (real o dibujada) y habla de cómo la luz ayuda a ver mejor, así como Jesús nos guía. Puedes apagar/encender la luz del cuarto para mostrar la diferencia entre luz y oscuridad.",
+        pregunta: "¿Qué cosas hacemos para que nuestra 'luz' brille más en el colegio, en la casa o en la capilla?",
+        etiquetas: ["Luz", "Ejemplo", "Jesús", "Buenas obras"]
+      },
+      {
+        id: "corazon",
+        icono: "❤️",
+        titulo: "Corazón",
+        categoria: "jesus",
+        descripcion: "Representa el amor de Jesús, el amor de la familia y el amor hacia los demás.",
+        ideasUso: "Dibuja un corazón grande y dentro escribe o pega papeles con nombres de personas a las que los niños quieren demostrar amor esta semana.",
+        pregunta: "¿Qué puedes hacer hoy para que alguien sienta que está dentro de tu corazón?",
+        etiquetas: ["Amor", "Jesús", "Familia", "Amistad"]
+      },
+      {
+        id: "manos-ayudan",
+        icono: "🤲",
+        titulo: "Manos que ayudan",
+        categoria: "servicio",
+        descripcion: "Representa el servicio, la bondad y ayudar como lo hacía Jesús.",
+        ideasUso: "Pide a los niños que tracen su mano en una hoja y escriban dentro una forma concreta de ayudar a alguien en casa, en la escuela o en la Iglesia.",
+        pregunta: "Si tus manos pudieran hablar, ¿qué dirían de las cosas buenas que hicieron esta semana?",
+        etiquetas: ["Servicio", "Ayuda", "Bondad"]
+      },
+      {
+        id: "oveja-perdida",
+        icono: "🐑",
+        titulo: "Oveja perdida",
+        categoria: "jesus",
+        descripcion: "Jesús como Buen Pastor, que busca a cada persona que se siente lejos o sola.",
+        ideasUso: "Dibuja muchas ovejas y una un poco separada. Pregunta quién podría ser esa oveja en la vida real (alguien que está solo, triste o se ha alejado).",
+        pregunta: "¿Conoces a alguien que se sienta como esa oveja? ¿Qué podrías hacer para que se sienta buscado y amado?",
+        etiquetas: ["Parábolas", "Jesús", "Amor", "Incluir"]
+      },
+      {
+        id: "barco-tormenta",
+        icono: "⛵",
+        titulo: "Barco en tormenta",
+        categoria: "jesus",
+        descripcion: "Representa las dificultades y cómo Jesús trae paz, como cuando calmó la tormenta.",
+        ideasUso: "Pide a los niños que imaginen una 'tormenta' de preocupaciones (colegio, peleas, miedos). Dibuja un barco y escriban dentro cosas que Jesús nos da: paz, consuelo, ayuda.",
+        pregunta: "¿En qué tipo de 'tormenta' espiritual o emocional te gustaría que Jesús esté a tu lado?",
+        etiquetas: ["Fe", "Confianza", "Paz", "Dificultades"]
+      },
+      {
+        id: "escrituras-abiertas",
+        icono: "📖",
+        titulo: "Escrituras abiertas",
+        categoria: "escrituras",
+        descripcion: "Simboliza aprender del Evangelio y escuchar la voz del Señor.",
+        ideasUso: "Muestra un libro abierto y di que cada página puede acercarnos a Jesús. Pide a los niños que dibujen algo que han aprendido de las Escrituras.",
+        pregunta: "Si pudieras 'entrar' en una historia de las Escrituras, ¿cuál sería y qué te gustaría ver o preguntar?",
+        etiquetas: ["Escrituras", "Aprender", "Historias"]
+      },
+      {
+        id: "semilla-fe",
+        icono: "🌱",
+        titulo: "Semilla que crece",
+        categoria: "naturaleza",
+        descripcion: "Representa la fe que comienza pequeña y crece si la cuidamos.",
+        ideasUso: "Dibuja una semilla, una planta pequeña y una grande. Hablen de cosas que ayudan a crecer la fe: oración, Escrituras, asistir a la Iglesia.",
+        pregunta: "¿Qué cosa pequeña podrías hacer cada día para que tu 'semilla de fe' siga creciendo?",
+        etiquetas: ["Fe", "Crecimiento", "Progreso"]
+      },
+      {
+        id: "arcoiris",
+        icono: "🌈",
+        titulo: "Arcoíris",
+        categoria: "naturaleza",
+        descripcion: "Recuerda las promesas de Dios y Su fidelidad.",
+        ideasUso: "Muestra un arcoíris (real o dibujado) y habla de cómo Dios hace promesas y las cumple. Cada color puede representar una bendición.",
+        pregunta: "¿Qué promesa te ha hecho el Señor (por ejemplo, en las Escrituras) que te da esperanza?",
+        etiquetas: ["Promesas", "Esperanza", "Convenios"]
+      },
+      {
+        id: "familia-reunida",
+        icono: "👨‍👩‍👧‍👦",
+        titulo: "Familia reunida",
+        categoria: "familia",
+        descripcion: "Simboliza el hogar, el amor familiar y la importancia de estar juntos.",
+        ideasUso: "Pide a los niños que dibujen su familia (o una familia imaginaria) y hablen de cosas que unen a la familia: orar juntos, jugar, servir, perdonar.",
+        pregunta: "¿Qué cosa pequeña podríamos empezar a hacer con nuestra familia para estar más unidos?",
+        etiquetas: ["Hogar", "Unidad", "Amor", "Familia"]
+      },
+      {
+        id: "casa-roca",
+        icono: "🏠",
+        titulo: "Casa sobre la roca",
+        categoria: "jesus",
+        descripcion: "Parábola de construir sobre la roca (Jesús) y no sobre la arena.",
+        ideasUso: "Dibuja dos casas, una sobre roca y otra sobre arena. Pregunta qué cosas son 'roca' (obediencia, fe) y qué cosas se parecen a la 'arena' (egoísmo, malas decisiones).",
+        pregunta: "¿Qué decisión podrías tomar esta semana que sea como poner un ladrillo sobre la roca?",
+        etiquetas: ["Obediencia", "Fundamentos", "Parábolas"]
+      },
+      {
+        id: "templos",
+        icono: "🏛️",
+        titulo: "Templo",
+        categoria: "templo",
+        descripcion: "Representa la casa del Señor y los convenios sagrados.",
+        ideasUso: "Muestra una foto o dibujo de un templo. Hablen de por qué es un lugar especial y qué cosas podemos hacer desde niños para prepararnos.",
+        pregunta: "¿Qué cosas haces que te ayudan a estar más cerca de poder entrar al templo algún día?",
+        etiquetas: ["Templo", "Pureza", "Convenios"]
+      },
+      {
+        id: "puente-perdon",
+        icono: "🌉",
+        titulo: "Puente del perdón",
+        categoria: "familia",
+        descripcion: "Un puente entre dos lados que se han separado por una pelea o malentendido.",
+        ideasUso: "Dibuja dos orillas separadas por agua y un puente en medio. Hablen de cómo el perdón es como construir un puente entre dos personas.",
+        pregunta: "¿Hay alguien con quien necesites construir un 'puente' de perdón o de amistad?",
+        etiquetas: ["Perdón", "Reconciliación", "Amistad"]
+      },
+      {
+        id: "rodillas-oracion",
+        icono: "🙏",
+        titulo: "Rodillas dobladas en oración",
+        categoria: "oracion",
+        descripcion: "Orar con fe y hablar con nuestro Padre Celestial.",
+        ideasUso: "Invita a los niños a imaginar que tienen una 'línea directa' con Dios cuando se arrodillan para orar. Hablen de cosas que pueden decirle: gracias, ayuda, amor.",
+        pregunta: "¿En qué momento del día te gusta más orar y por qué?",
+        etiquetas: ["Oración", "Fe", "Confianza"]
+      }
+    ];
+
+    const gridEl = document.getElementById("grid-tarjetas");
+    const filtroBtns = document.querySelectorAll(".filtro-btn");
+    const buscadorInput = document.getElementById("buscador-input");
+
+    let filtroCategoria = "todos";
+    let terminoBusqueda = "";
+
+    function renderTarjetas() {
+      gridEl.innerHTML = "";
+
+      const term = terminoBusqueda.trim().toLowerCase();
+
+      const filtradas = tarjetas.filter(t => {
+        const coincideCat = filtroCategoria === "todos" || t.categoria === filtroCategoria;
+
+        const textoBuscable = (
+          t.titulo + " " +
+          t.descripcion + " " +
+          t.ideasUso + " " +
+          t.pregunta + " " +
+          t.etiquetas.join(" ")
+        ).toLowerCase();
+
+        const coincideBusqueda = term === "" || textoBuscable.includes(term);
+
+        return coincideCat && coincideBusqueda;
+      });
+
+      if (filtradas.length === 0) {
+        const div = document.createElement("div");
+        div.className = "sin-resultados";
+        div.textContent = "No hay resultados con ese filtro. Prueba otra categoría o palabra.";
+        gridEl.appendChild(div);
+        return;
+      }
+
+      filtradas.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "tarjeta";
+
+        const cabecera = document.createElement("div");
+        cabecera.className = "tarjeta-cabecera";
+
+        const icono = document.createElement("div");
+        icono.className = "icono";
+        icono.textContent = t.icono;
+
+        const textoCab = document.createElement("div");
+        const tituloEl = document.createElement("div");
+        tituloEl.className = "titulo";
+        tituloEl.textContent = t.titulo;
+
+        const catEl = document.createElement("div");
+        catEl.className = "categoria";
+        catEl.textContent = categoriaEtiqueta(t.categoria);
+
+        textoCab.appendChild(tituloEl);
+        textoCab.appendChild(catEl);
+
+        cabecera.appendChild(icono);
+        cabecera.appendChild(textoCab);
+
+        const desc = document.createElement("div");
+        desc.className = "descripcion-card";
+        desc.textContent = t.descripcion;
+
+        const seccionUso = document.createElement("div");
+        seccionUso.className = "seccion";
+        const suTitulo = document.createElement("div");
+        suTitulo.className = "seccion-titulo";
+        suTitulo.textContent = "Cómo usarla:";
+        const suTexto = document.createElement("div");
+        suTexto.className = "seccion-texto";
+        suTexto.textContent = t.ideasUso;
+        seccionUso.appendChild(suTitulo);
+        seccionUso.appendChild(suTexto);
+
+        const seccionPregunta = document.createElement("div");
+        seccionPregunta.className = "seccion";
+        const spTitulo = document.createElement("div");
+        spTitulo.className = "seccion-titulo";
+        spTitulo.textContent = "Pregunta para los niños:";
+        const spTexto = document.createElement("div");
+        spTexto.className = "seccion-texto";
+        spTexto.textContent = t.pregunta;
+        seccionPregunta.appendChild(spTitulo);
+        seccionPregunta.appendChild(spTexto);
+
+        const etiquetas = document.createElement("div");
+        etiquetas.className = "etiquetas";
+        t.etiquetas.forEach(e => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = e;
+          etiquetas.appendChild(chip);
+        });
+
+        card.appendChild(cabecera);
+        card.appendChild(desc);
+        card.appendChild(seccionUso);
+        card.appendChild(seccionPregunta);
+        card.appendChild(etiquetas);
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function categoriaEtiqueta(cat) {
+      switch (cat) {
+        case "jesus": return "Jesús";
+        case "escrituras": return "Escrituras";
+        case "oracion": return "Oración";
+        case "servicio": return "Servicio / bondad";
+        case "familia": return "Familia";
+        case "templo": return "Templos / convenios";
+        case "naturaleza": return "Naturaleza / creación de Dios";
+        default: return "General";
+      }
+    }
+
+    filtroBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filtroBtns.forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        filtroCategoria = btn.dataset.cat;
+        renderTarjetas();
+      });
+    });
+
+    buscadorInput.addEventListener("input", (e) => {
+      terminoBusqueda = e.target.value;
+      renderTarjetas();
+    });
+
+    // Inicializar
+    renderTarjetas();
+  </script>
+</body>
+</html>

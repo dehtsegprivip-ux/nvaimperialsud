@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Diario de bondad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef; /* mismo estilo general de la portada */
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+        background: #ffffff;
+      margin: 0;
+      padding: 20px 18px 24px;
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+        text-align: center;
+      margin-top: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+        text-align: center;
+      color: #4b5563;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú superior (mismo estilo que la página de inicio) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(224, 5, 244, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border:1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space:nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      color: #111827;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #22c55e;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .btn-primario:hover {
+      background: #16a34a;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+    }
+
+    /* NUEVO: botón de borrar */
+    .btn-borrar {
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+    }
+
+    .btn-borrar:hover {
+      background: #fecaca;
+    }
+
+    .fila-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ecfdf5;
+      color: #16a34a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .chip span.numero {
+      font-weight: 700;
+    }
+
+    .filtro {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #374151;
+    }
+
+    .filtro input {
+      margin: 0;
+    }
+
+    .lista-actos {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .acto {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    .acto-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .acto-fecha {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .acto-aquien {
+      font-size: 0.82rem;
+      color: #4b5563;
+    }
+
+    .acto-texto {
+      color: #111827;
+    }
+
+    .acto-emoji {
+      font-size: 1.1rem;
+      margin-left: 4px;
+    }
+
+    .sin-actos {
+      font-size: 0.9rem;
+      color: #6b7280;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .resumen-semana {
+      font-size: 0.86rem;
+      color: #374151;
+      margin-top: 8px;
+    }
+
+    .resumen-semana strong {
+      color: #16a34a;
+    }
+
+    .texto-pequeno {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    .texto-pequeno span {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Diario de bondad</h1>
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de primaria">
+        <a href="index.html">Inicio</a>
+            <a href="app 1 primaria.html">App 1</a>
+            <a href="app 2 primaria.html">App 2</a>
+            <a href="app 3 primaria.html">App 3</a>
+            <a href="app 4 primaria.html">App 4</a>
+            <a href="app 5 primaria.html">App 5</a>
+            <a href="app 6 primaria.html">App 6</a>
+            <a href="app 7 primaria.html">App 7</a>
+            <a href="app 8 primaria.html">App 8</a>
+            <a href="app 9 primaria.html" class="active">App 9</a>
+            <a href="app 10 primaria.html">Artículos de Fe</a>
+          </nav>
+    <p class="descripcion">
+      Aquí los niños pueden anotar cosas buenas que hicieron durante la semana:
+      pequeños servicios, palabras amables y gestos de amor.
+    </p>
+
+    <div class="grid">
+      <!-- Izquierda: formulario -->
+      <div>
+        <div class="tarjeta">
+          <h2>Nuevo acto de bondad</h2>
+          <form id="form-acto">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" required>
+
+            <label for="que">¿Qué hiciste?</label>
+            <textarea id="que" maxlength="180" placeholder="Ejemplo: Ayudé a mi hermano a ordenar sus juguetes." required></textarea>
+
+            <label for="quien">¿A quién ayudaste? (opcional)</label>
+            <input type="text" id="quien" placeholder="Ejemplo: a mi mamá, a un amigo, a un vecino...">
+
+            <label for="como-te-sentiste">¿Cómo te sentiste?</label>
+            <select id="como-te-sentiste">
+              <option value="😊">Contento/a</option>
+              <option value="😇">Cerca de Jesús</option>
+              <option value="💪">Fuerte y valiente</option>
+              <option value="❤️">Lleno/a de amor</option>
+            </select>
+
+            <button type="submit" class="btn-primario">Guardar en mi diario</button>
+          </form>
+        </div>
+
+        <p class="texto-pequeno">
+          Sugerencia: al final del día o de la semana, <span>lean juntos</span> algunos actos
+          y hablen de cómo se sintieron al ayudar.
+        </p>
+      </div>
+
+      <!-- Derecha: lista -->
+      <div>
+        <div class="tarjeta">
+          <div class="fila-top">
+            <div class="chip">
+              ⭐ Actos registrados:
+              <span class="numero" id="contador-actos">0</span>
+            </div>
+
+            <div class="filtro">
+              <input type="checkbox" id="solo-semana">
+              <label for="solo-semana">Mostrar solo esta semana</label>
+            </div>
+          </div>
+
+          <div class="lista-actos" id="lista-actos">
+            <!-- Aquí se mostrarán los actos -->
+          </div>
+
+          <div class="resumen-semana" id="resumen-semana"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const formActo = document.getElementById("form-acto");
+    const fechaInput = document.getElementById("fecha");
+    const queInput = document.getElementById("que");
+    const quienInput = document.getElementById("quien");
+    const comoInput = document.getElementById("como-te-sentiste");
+
+    const listaActosEl = document.getElementById("lista-actos");
+    const contadorActosEl = document.getElementById("contador-actos");
+    const soloSemanaCheckbox = document.getElementById("solo-semana");
+    const resumenSemanaEl = document.getElementById("resumen-semana");
+
+    const STORAGE_KEY = "diario_bondad_actos_v1";
+    let actos = [];
+
+    // Poner fecha de hoy por defecto
+    function setFechaHoy() {
+      const hoy = new Date();
+      const iso = hoy.toISOString().slice(0, 10);
+      fechaInput.value = iso;
+    }
+
+    // Cargar desde localStorage
+    function cargarActos() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (data) {
+          actos = JSON.parse(data);
+        } else {
+          actos = [];
+        }
+      } catch (e) {
+        actos = [];
+      }
+    }
+
+    function guardarActos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(actos));
+    }
+
+    function esDeEstaSemana(fechaISO) {
+      const fecha = new Date(fechaISO + "T00:00:00");
+      const hoy = new Date();
+      // Tomamos lunes como inicio de semana
+      const diaSemanaHoy = (hoy.getDay() + 6) % 7; // lunes=0
+      const inicioSemana = new Date(hoy);
+      inicioSemana.setDate(hoy.getDate() - diaSemanaHoy);
+      inicioSemana.setHours(0, 0, 0, 0);
+
+      const finSemana = new Date(inicioSemana);
+      finSemana.setDate(inicioSemana.getDate() + 7);
+
+      return fecha >= inicioSemana && fecha < finSemana;
+    }
+
+    function formatearFechaBonita(fechaISO) {
+      if (!fechaISO) return "";
+      const [yyyy, mm, dd] = fechaISO.split("-");
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    // NUEVO: borrar un acto por id
+    function borrarActo(id) {
+      if (!confirm("¿Quieres borrar este acto de bondad?")) return;
+      actos = actos.filter(a => a.id !== id);
+      guardarActos();
+      renderActos();
+    }
+
+    function renderActos() {
+      const soloSemana = soloSemanaCheckbox.checked;
+      let actosParaMostrar = actos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+      if (soloSemana) {
+        actosParaMostrar = actosParaMostrar.filter(a => esDeEstaSemana(a.fecha));
+      }
+
+      listaActosEl.innerHTML = "";
+
+      if (actosParaMostrar.length === 0) {
+        const div = document.createElement("div");
+        div.className = "sin-actos";
+        div.textContent = soloSemana
+          ? "Todavía no hay actos de bondad registrados esta semana."
+          : "Aquí aparecerán tus actos de bondad. ¡Empieza anotando uno!";
+        listaActosEl.appendChild(div);
+      } else {
+        actosParaMostrar.forEach(acto => {
+          const div = document.createElement("div");
+          div.className = "acto";
+
+          const cabecera = document.createElement("div");
+          cabecera.className = "acto-cabecera";
+
+          const fechaSpan = document.createElement("div");
+          fechaSpan.className = "acto-fecha";
+          fechaSpan.textContent = formatearFechaBonita(acto.fecha);
+
+          const cabeceraDerecha = document.createElement("div");
+          cabeceraDerecha.style.display = "flex";
+          cabeceraDerecha.style.alignItems = "center";
+          cabeceraDerecha.style.gap = "6px";
+
+          const emojiSpan = document.createElement("div");
+          emojiSpan.className = "acto-emoji";
+          emojiSpan.textContent = acto.como || "😊";
+
+          // Botón borrar por registro
+          const btnBorrar = document.createElement("button");
+          btnBorrar.className = "btn-borrar";
+          btnBorrar.textContent = "Borrar";
+          btnBorrar.addEventListener("click", () => borrarActo(acto.id));
+
+          cabeceraDerecha.appendChild(emojiSpan);
+          cabeceraDerecha.appendChild(btnBorrar);
+
+          cabecera.appendChild(fechaSpan);
+          cabecera.appendChild(cabeceraDerecha);
+
+          const textoDiv = document.createElement("div");
+          textoDiv.className = "acto-texto";
+          textoDiv.textContent = acto.que;
+
+          div.appendChild(cabecera);
+
+          if (acto.quien) {
+            const quienDiv = document.createElement("div");
+            quienDiv.className = "acto-aquien";
+            quienDiv.textContent = "Ayudaste a: " + acto.quien;
+            div.appendChild(quienDiv);
+          }
+
+          div.appendChild(textoDiv);
+          listaActosEl.appendChild(div);
+        });
+      }
+
+      contadorActosEl.textContent = actos.length.toString();
+
+      // Resumen de semana
+      const actosSemana = actos.filter(a => esDeEstaSemana(a.fecha)).length;
+      if (actosSemana > 0) {
+        resumenSemanaEl.innerHTML = `Esta semana has anotado <strong>${actosSemana}</strong> acto(s) de bondad. ¡Sigue así!`;
+      } else {
+        resumenSemanaEl.textContent = "";
+      }
+    }
+
+    formActo.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const fecha = fechaInput.value;
+      const que = queInput.value.trim();
+      const quien = quienInput.value.trim();
+      const como = comoInput.value || "😊";
+
+      if (!fecha || !que) return;
+
+      const nuevo = {
+        id: Date.now(),
+        fecha,
+        que,
+        quien,
+        como
+      };
+
+      actos.push(nuevo);
+      guardarActos();
+      renderActos();
+
+      // Limpiar texto principal, mantener fecha y emoción
+      queInput.value = "";
+      quienInput.value = "";
+      queInput.focus();
+    });
+
+    soloSemanaCheckbox.addEventListener("change", () => {
+      renderActos();
+    });
+
+    // Inicializar
+    setFechaHoy();
+    cargarActos();
+    renderActos();
+  </script>
+</body>
+</html>

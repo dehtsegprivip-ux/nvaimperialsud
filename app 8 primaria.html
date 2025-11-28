@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aventura en las Escrituras</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef; /* mismo estilo general de la portada */
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 24px;
+      padding: 20px;
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú superior (mismo estilo que la página de inicio) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(81, 112, 93, 0.9);
+      border: 1px solid rgb(245, 7, 7);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border:1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space:nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .fila-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .barra-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarjeta h2 span.icono {
+      font-size: 1.2rem;
+    }
+
+    .texto-escena {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .opcion-btn {
+      width: 100%;
+      text-align: left;
+      border-radius: 12px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
+    }
+
+    .opcion-btn:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .opcion-btn:disabled {
+      cursor: default;
+      opacity: 0.9;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.info {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .feedback.fin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .nota {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Aventura en las Escrituras</h1>
+    <p class="descripcion">
+      Elige un personaje y toma decisiones en la historia. Algunas decisiones se parecen
+      más a lo que el Señor esperaba de ellos.
+    </p>
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de primaria">
+      <a href="index.html">Inicio</a>
+          <a href="app 1 primaria.html">App 1</a>
+          <a href="app 2 primaria.html">App 2</a>
+          <a href="app 3 primaria.html">App 3</a>
+          <a href="app 4 primaria.html">App 4</a>
+          <a href="app 5 primaria.html">App 5</a>
+          <a href="app 6 primaria.html">App 6</a>
+          <a href="app 7 primaria.html">App 7</a>
+          <a href="app 8 primaria.html" class="active">App 8</a>
+          <a href="app 9 primaria.html">App 9</a>
+          <a href="app 10 primaria.html">Artículos de Fe</a>
+        </nav>
+
+    <div class="fila-controles">
+      <label for="select-aventura">Personaje:</label>
+      <select id="select-aventura">
+        <option value="nefi">Nefi y las planchas</option>
+        <option value="samuel">Samuel el lamanita</option>
+        <option value="capitan">Capitán Moroni</option>
+        <option value="enos">Enós</option>
+        <option value="helaman">Helamán y los jóvenes valientes</option>
+        <option value="alma">Alma</option>
+        <option value="lehi">Lehi</option>
+        <option value="jared">Jared y su Hermano</option>
+        <option value="jose_smith">José Smith</option>
+        <option value="jose_hyrum">José y Hyrum Smith</option>
+        <option value="jonas">Jónas y la Ballena</option>
+        <option value="daniel">Daniel y los Leones</option>
+      </select>
+      <button class="btn-primario" id="btn-comenzar">Comenzar aventura</button>
+      <button class="btn-secundario" id="btn-reiniciar">Reiniciar</button>
+    </div>
+
+    <div class="barra-info">
+      <span class="chip">Personaje: <strong id="nombre-personaje">–</strong></span>
+      <span class="chip">Escena: <strong id="numero-escena">–</strong></span>
+      <span class="chip">Decisiones de fe: <strong id="puntos-fe">0</strong></span>
+    </div>
+
+    <div class="tarjeta">
+      <h2><span class="icono">📖</span>Escena actual</h2>
+      <p class="texto-escena" id="texto-escena">
+        Presiona “Comenzar aventura” para iniciar.
+      </p>
+      <div class="opciones" id="contenedor-opciones">
+        <!-- Botones de opciones -->
+      </div>
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <p class="nota">
+      Sugerencia: después de cada escena, pregunta al niño qué habría hecho él o ella,
+      y qué aprendió del ejemplo del personaje.
+    </p>
+  </div>
+
+  <script>
+    // Definición de aventuras (historias muy resumidas y adaptadas para niños)
+const aventuras = {
+  nefi: {
+    nombre: "Nefi",
+    escenas: [
+      {
+        id: 1,
+        texto: "El Señor manda a Lehi y a su familia que salgan de Jerusalén. Después, Nefi recibe el mandamiento de volver a la ciudad con sus hermanos para obtener las planchas de bronce de Labán.",
+        opciones: [
+          {
+            texto: "Confiar en el mandamiento del Señor y decir: “Iremos y haremos lo que el Señor ha mandado”.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Esta decisión demuestra fe. Nefi confió en que el Señor daría una forma de cumplir el mandamiento."
+          },
+          {
+            texto: "Negarse a ir porque parece peligroso y muy difícil.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Puede dar miedo, pero el ejemplo de Nefi es confiar en que el Señor nos ayuda a cumplir Sus mandamientos."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Nefi y sus hermanos ya están en Jerusalén. Primero intentan comprar las planchas con sus riquezas, pero Labán se enoja, las toma y manda a sus hombres a perseguirlos. Sus hermanos quieren regresar al desierto.",
+        opciones: [
+          {
+            texto: "Rendirse y volver al desierto sin las planchas.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Rendirse habría significado desobedecer el mandamiento del Señor y perder las Escrituras."
+          },
+          {
+            texto: "Decidir seguir intentando, confiando en que el Señor le dará otra idea a Nefi.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Nefi decidió no rendirse y seguir confiando en que el Señor abriría un camino."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Nefi entra solo a la ciudad de noche, guiado por el Espíritu. Se encuentra con Labán, que está ebrio y ha caído al suelo.",
+        opciones: [
+          {
+            texto: "Escuchar la guía del Espíritu Santo, tomar las planchas y pensar en todas las personas que aprenderán del Evangelio gracias a ellas.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Nefi obedeció la voz del Espíritu y obtuvo las planchas, lo cual bendijo a muchas generaciones."
+          },
+          {
+            texto: "Asustarse, salir corriendo y dejar las planchas donde están.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Si Nefi hubiera huido, no habría cumplido la misión que el Señor le dio."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  samuel: {
+    nombre: "Samuel el lamanita",
+    escenas: [
+      {
+        id: 1,
+        texto: "Samuel, un lamanita, es llamado por Dios para ir a predicar a un pueblo nefitas que se ha alejado del Evangelio. Cuando intenta enseñarles, muchos no quieren escucharlo y lo echan de la ciudad.",
+        opciones: [
+          {
+            texto: "Darse por vencido y no volver a intentarlo.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Samuel podría haberse rendido, pero el Señor aún tenía un mensaje para el pueblo."
+          },
+          {
+            texto: "Orar y escuchar si el Señor quiere que regrese otra vez.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Samuel decidió seguir la guía del Señor incluso cuando ya lo habían rechazado."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "El Señor le manda a Samuel que vuelva a la ciudad. Cuando lo intenta, no lo dejan entrar, así que Samuel sube a la muralla para predicar desde allí.",
+        opciones: [
+          {
+            texto: "Obedecer al Señor, subir a la muralla y hablar fuerte para que todos lo escuchen.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Samuel mostró gran valentía al obedecer al Señor y predicar desde un lugar donde todos pudieran verlo."
+          },
+          {
+            texto: "Decidir no subir a la muralla porque tiene miedo de que se burlen de él.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Es normal sentir miedo, pero el ejemplo de Samuel es seguir adelante con fe."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Mientras Samuel predica, algunos tratan de herirlo con piedras y flechas desde abajo, pero el Señor lo protege y no pueden alcanzarlo.",
+        opciones: [
+          {
+            texto: "Seguir testificando de Jesucristo y llamando al pueblo al arrepentimiento.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Samuel cumplió su misión al testificar valientemente de Jesucristo, aun en peligro."
+          },
+          {
+            texto: "Parar de hablar y guardar silencio para que ya no le tiren nada.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Si Samuel hubiera dejado de hablar, muchos no habrían escuchado el mensaje que necesitaban."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  capitan: {
+    nombre: "Capitán Moroni",
+    escenas: [
+      {
+        id: 1,
+        texto: "Un grupo de nefitas, guiados por Amalickíah, quiere destruir la libertad del pueblo. Moroni ve el peligro y siente que debe hacer algo para invitar al pueblo a recordar a Dios y a sus convenios.",
+        opciones: [
+          {
+            texto: "Orar y luego escribir palabras sagradas en un trozo de su capa, formando el estandarte de la libertad.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Moroni buscó la ayuda del Señor y usó su capa para recordar al pueblo sus convenios con Dios."
+          },
+          {
+            texto: "Ignorar el problema, esperando que alguien más lo solucione.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Si Moroni se quedaba en silencio, el pueblo corría peligro de perder su libertad y su fe."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Moroni levanta el estandarte de la libertad y va por la tierra invitando a la gente a hacer un convenio de defender la verdad, sus familias y su libertad.",
+        opciones: [
+          {
+            texto: "Invitar con valentía al pueblo a hacer un convenio de seguir a Dios y defender a sus familias.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Moroni invitó al pueblo a recordar al Señor y a unirse en justicia."
+          },
+          {
+            texto: "Forzar a todos a obedecer gritando y enojándose.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Moroni era firme, pero invitaba a escoger lo correcto, no obligaba con enojo."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Muchas personas se reúnen, rasgan su ropa en señal de convenio y prometen seguir a Dios. Moroni organiza ejércitos y fortalece las ciudades para proteger al pueblo.",
+        opciones: [
+          {
+            texto: "Trabajar con diligencia para fortalecer las murallas y confiar en que el Señor los ayudará.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Moroni hizo todo lo posible y también confió en el Señor; esa es una combinación poderosa."
+          },
+          {
+            texto: "Confiar solo en las armas y olvidarse de orar o de hacer convenios.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Moroni sabía que la verdadera protección viene del Señor y de guardar los convenios."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  enos: {
+    nombre: "Enós",
+    escenas: [
+      {
+        id: 1,
+        texto: "Enós recuerda las palabras de su padre sobre Jesucristo y el perdón. Sale al bosque a cazar, pero siente en su corazón el deseo de hablar con Dios.",
+        opciones: [
+          {
+            texto: "Decidir orar de verdad, con todo su corazón, aunque le tome mucho tiempo.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Enós no hizo una oración rápida; decidió hablar sinceramente con el Señor."
+          },
+          {
+            texto: "Ignorar esos sentimientos y concentrarse solo en cazar.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Enós podría haber ignorado al Espíritu, pero su ejemplo es escuchar esa voz en el corazón."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Enós ora todo el día y hasta la noche, pidiendo perdón por sus pecados y confiando en la misericordia de Jesucristo.",
+        opciones: [
+          {
+            texto: "Pedir perdón con fe, creyendo que Jesús puede limpiarlo.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "El Señor le dijo a Enós que sus pecados le eran perdonados por su fe en Cristo."
+          },
+          {
+            texto: "Pensar que nunca podrá cambiar y que no vale la pena intentarlo.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Jesús siempre invita a arrepentirnos; nunca es inútil acercarnos a Él con fe."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Después de sentir el perdón, Enós comienza a orar por su pueblo y por los lamanitas, deseando que todos conozcan el Evangelio.",
+        opciones: [
+          {
+            texto: "Seguir orando por los demás y hacer todo lo posible para compartir el Evangelio.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Cuando sentimos el amor del Señor, también deseamos que otros lo sientan."
+          },
+          {
+            texto: "Quedarse solo con la bendición para él y no preocuparse por nadie más.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "El ejemplo de Enós es pensar en los demás y no solo en uno mismo."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  helaman: {
+    nombre: "Helamán",
+    escenas: [
+      {
+        id: 1,
+        texto: "Helamán lidera a dos mil jóvenes valientes, hijos de los lamanitas convertidos. Ellos nunca han ido a la guerra, pero confían en las enseñanzas de sus madres.",
+        opciones: [
+          {
+            texto: "Recordar las palabras de sus madres: que si confiaban en Dios, Él los protegería.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Los jóvenes dijeron que sabían que Dios los libraría porque sus madres lo sabían."
+          },
+          {
+            texto: "Confiar solo en su propia fuerza y no pensar en Dios.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "La verdadera fuerza de estos jóvenes venía de su fe en el Señor."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Helamán y los jóvenes marchan hacia la batalla. Saben que podría ser peligroso, pero van con valentía.",
+        opciones: [
+          {
+            texto: "Obedecer a Helamán y orar en su corazón mientras luchan.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Ellos fueron obedientes y llenos de fe, y el Señor los fortaleció."
+          },
+          {
+            texto: "Desobedecer las órdenes y hacer cada uno lo que quiera.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "La unidad y la obediencia eran muy importantes para que el Señor los protegiera."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Después de la batalla, muchos están heridos, pero ninguno de los jóvenes ha muerto.",
+        opciones: [
+          {
+            texto: "Dar gracias al Señor por haberlos protegido y seguir siendo fieles.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Helamán se alegró por su fe y reconoció que fue el Señor quien los protegió."
+          },
+          {
+            texto: "Pensar que solo fue suerte y que Dios no tuvo nada que ver.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Ellos sabían que la protección venía de Dios, no de la suerte."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  alma: {
+    nombre: "Alma el Joven",
+    escenas: [
+      {
+        id: 1,
+        texto: "Alma el Joven y los hijos de Mosíah tratan de destruir la Iglesia, haciendo que otros se alejen del Evangelio. Un día, un ángel del Señor se les aparece con gran poder.",
+        opciones: [
+          {
+            texto: "Escuchar el mensaje del ángel y empezar a pensar en cambiar.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "El ángel lo llamó al arrepentimiento, y Alma decidió escuchar."
+          },
+          {
+            texto: "Ignorar al ángel y seguir haciendo lo malo.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Alma podría haberse endurecido, pero su historia es de cambio y arrepentimiento."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Alma queda sin poder hablar ni moverse por varios días. En su mente, recuerda los pecados que ha cometido y siente gran tristeza.",
+        opciones: [
+          {
+            texto: "Recordar las enseñanzas de su padre sobre Jesucristo y pedir misericordia.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Alma clamó a Jesucristo y sintió gozo y luz en lugar de culpa."
+          },
+          {
+            texto: "Pensar que no tiene esperanza y que nadie puede ayudarlo.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Jesús siempre puede ayudarnos, aunque sintamos mucha tristeza por nuestros errores."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Después de sentir el perdón del Señor, Alma decide dedicar su vida a enseñar el Evangelio.",
+        opciones: [
+          {
+            texto: "Compartir su testimonio y ayudar a otros a acercarse a Cristo.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Alma se convirtió en un gran misionero y líder en la Iglesia."
+          },
+          {
+            texto: "Guardar para sí mismo la experiencia y no contarle a nadie.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "El ejemplo de Alma es usar su experiencia para bendecir a otras personas."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  lehi: {
+    nombre: "Lehi",
+    escenas: [
+      {
+        id: 1,
+        texto: "Lehi ve en visión que Jerusalén será destruida si la gente no se arrepiente. Comienza a advertir al pueblo.",
+        opciones: [
+          {
+            texto: "Obedecer al Señor y advertir al pueblo, aunque muchos se burlen de él.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Lehi fue valiente y habló lo que el Señor le mandó decir."
+          },
+          {
+            texto: "Callar por miedo a que lo critiquen.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "El Señor necesitaba que Lehi advirtiera al pueblo, aunque fuera difícil."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "El Señor manda a Lehi que lleve a su familia al desierto para salvarlos.",
+        opciones: [
+          {
+            texto: "Confiar en la guía del Señor y salir de Jerusalén con su familia.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Lehi dejó sus posesiones y obedeció, confiando en las promesas del Señor."
+          },
+          {
+            texto: "Negarse a irse porque ama la ciudad y sus riquezas.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Si Lehi se hubiera quedado, su familia habría corrido mucho peligro."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Lehi ve en visión el árbol de la vida y una senda estrecha con una barra de hierro que guía hacia el árbol.",
+        opciones: [
+          {
+            texto: "Invitar a su familia a aferrarse a la barra de hierro (la palabra de Dios) para llegar al amor de Dios.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Lehi deseaba que toda su familia disfrutara del amor de Dios y se mantuviera en el camino."
+          },
+          {
+            texto: "Guardar la visión solo para él y no contársela a nadie.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Al compartir la visión, Lehi ayudó a su familia (y a nosotros) a entender el plan de Dios."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  jared: {
+    nombre: "Jared y su hermano",
+    escenas: [
+      {
+        id: 1,
+        texto: "Dios va a confundir el lenguaje de la gente en la torre de Babel. Jared le pide a su hermano que ore para que el Señor no confunda el idioma de su familia.",
+        opciones: [
+          {
+            texto: "Pedir con fe al Señor que conserve su idioma y los guíe.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "El Señor escuchó las oraciones del hermano de Jared y los guió a una tierra prometida."
+          },
+          {
+            texto: "No orar y aceptar que no hay nada que hacer.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "La historia muestra que el Señor responde cuando oramos con fe."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Dios les manda construir barcas para cruzar el gran mar. Las barcas son cerradas como huevos, sin ventanas.",
+        opciones: [
+          {
+            texto: "Confiar en las instrucciones del Señor y construir las barcas tal como Él lo indica.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Aunque las instrucciones eran extrañas, obedecieron con exactitud."
+          },
+          {
+            texto: "Hacer las barcas a su propia manera y no como dijo el Señor.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "La seguridad de la familia dependía de seguir las instrucciones de Dios."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "El hermano de Jared se preocupa porque dentro de las barcas no habrá luz. Talla piedras claras y pide al Señor que las toque para que brillen.",
+        opciones: [
+          {
+            texto: "Presentar humildemente su idea al Señor y pedir Su ayuda.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "El Señor tocó las piedras y ellas brillaron; una hermosa respuesta a la fe y creatividad del hermano de Jared."
+          },
+          {
+            texto: "Decidir viajar en la oscuridad sin pedir ayuda.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Dios desea que acudamos a Él con nuestras preocupaciones y busquemos soluciones con Su ayuda."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  jose_smith: {
+    nombre: "José Smith",
+    escenas: [
+      {
+        id: 1,
+        texto: "Cuando era un joven, José ve que hay muchas iglesias diferentes y no sabe cuál es la verdadera. Lee en la Biblia que quien tenga falta de sabiduría puede pedir a Dios.",
+        opciones: [
+          {
+            texto: "Decidir orar personalmente para preguntar a Dios cuál Iglesia es la verdadera.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "José puso en práctica la Escritura y decidió preguntar a Dios directamente."
+          },
+          {
+            texto: "No hacer nada y dejar que otros decidan por él.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Dios quería que José buscara la respuesta por sí mismo."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "José va a un bosquecito cercano a su casa para orar. Mientras ora, siente una gran oscuridad que trata de detenerlo.",
+        opciones: [
+          {
+            texto: "Seguir orando con todas sus fuerzas y clamar a Dios por liberación.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Cuando parecía imposible, José siguió orando y Dios respondió poderosamente."
+          },
+          {
+            texto: "Asustarse y dejar de orar.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "El enemigo no quería que José recibiera respuesta; él necesitaba perseverar."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "El Padre Celestial y Jesucristo se aparecen a José y le dicen que no se una a ninguna de las iglesias de ese tiempo.",
+        opciones: [
+          {
+            texto: "Creer en lo que vio y seguir obedeciendo lo que el Señor le enseñe después.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Gracias a que José fue fiel, la Iglesia de Jesucristo fue restaurada en la tierra."
+          },
+          {
+            texto: "Dudar de la visión y guardarla en secreto para siempre.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "El plan del Señor incluía que José contara su experiencia para bendecir a muchas personas."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  jose_hyrum: {
+    nombre: "José y Hyrum Smith",
+    escenas: [
+      {
+        id: 1,
+        texto: "José y su hermano Hyrum saben que ir a Carthage puede ser peligroso, pero también saben que deben confiar en el Señor.",
+        opciones: [
+          {
+            texto: "Ir juntos con fe, confiando en que el Señor está con ellos pase lo que pase.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "José dijo que iban como corderos al sacrificio, pero sin culpa, confiando en Dios."
+          },
+          {
+            texto: "Escapar y esconderse para no enfrentar el peligro.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Ellos decidieron ser valientes y aceptar lo que el Señor permitiera."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "En la cárcel, José y Hyrum leen las Escrituras y encuentran consuelo en las palabras del Señor.",
+        opciones: [
+          {
+            texto: "Buscar consuelo en las Escrituras y en la oración.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Aun en momentos muy difíciles, ellos buscaron fuerzas en la palabra de Dios."
+          },
+          {
+            texto: "Quejarse y enojarse con Dios por lo que está pasando.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Su ejemplo es confiar en el Señor incluso cuando las cosas son muy injustas."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "José y Hyrum finalmente dan su vida como testigos de Jesucristo y de la Restauración.",
+        opciones: [
+          {
+            texto: "Recordar que su testimonio bendecirá a muchas generaciones.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Su sacrificio muestra cuánto amaban al Señor y a Su obra."
+          },
+          {
+            texto: "Pensar que todo fue en vano.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Su testimonio sigue invitando a muchas personas a acercarse a Jesucristo."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  jonas: {
+    nombre: "Jonás",
+    escenas: [
+      {
+        id: 1,
+        texto: "Dios le manda a Jonás que vaya a la ciudad de Nínive para invitar a la gente a arrepentirse.",
+        opciones: [
+          {
+            texto: "Obedecer y prepararse para ir a Nínive.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Dios quería usar a Jonás para ayudar a toda una ciudad."
+          },
+          {
+            texto: "Huir en un barco en dirección contraria porque no quiere ir.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "Jonás trató de huir de Dios, pero el Señor sabía dónde estaba."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "En el barco se desata una gran tormenta. Jonás sabe que la tormenta es por su desobediencia.",
+        opciones: [
+          {
+            texto: "Reconocer su error y decir la verdad a los marineros.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Jonás admitió que había desobedecido a Dios."
+          },
+          {
+            texto: "Callar y dejar que todos sigan en peligro.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Es importante admitir nuestros errores para poder cambiar."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Jonás es lanzado al mar y un gran pez lo traga. Desde dentro, ora y promete obedecer al Señor.",
+        opciones: [
+          {
+            texto: "Orar, arrepentirse y decidir obedecer cuando salga.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "Después, Jonás fue a Nínive y el pueblo se arrepintió."
+          },
+          {
+            texto: "Seguir enojado y negarse a hacer lo que Dios le mandó.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Dios quería que Jonás aprendiera sobre la obediencia y la misericordia."
+          }
+        ],
+        final: true
+      }
+    ]
+  },
+
+  daniel: {
+    nombre: "Daniel",
+    escenas: [
+      {
+        id: 1,
+        texto: "El rey firma una ley que prohíbe orar a Dios; solo se puede orar al rey. Daniel siempre ha orado a Dios tres veces al día.",
+        opciones: [
+          {
+            texto: "Seguir orando a Dios, aunque otros puedan verlo.",
+            siguiente: 2,
+            esBuena: true,
+            comentario: "Daniel decidió ser fiel a Dios antes que obedecer una ley injusta."
+          },
+          {
+            texto: "Dejar de orar para no meterse en problemas.",
+            siguiente: 2,
+            esBuena: false,
+            comentario: "La oración era muy importante para Daniel; él no quiso dejar de hablar con Dios."
+          }
+        ]
+      },
+      {
+        id: 2,
+        texto: "Los enemigos de Daniel lo ven orar y lo acusan ante el rey. El rey, aunque aprecia a Daniel, se ve obligado a lanzarlo al foso de los leones.",
+        opciones: [
+          {
+            texto: "Confiar en que Dios puede protegerlo, incluso entre los leones.",
+            siguiente: 3,
+            esBuena: true,
+            comentario: "Daniel puso su confianza en Dios, no en su propia fuerza."
+          },
+          {
+            texto: "Perder la fe y pensar que Dios lo ha abandonado.",
+            siguiente: 3,
+            esBuena: false,
+            comentario: "Aunque la situación era muy difícil, Dios seguía con Daniel."
+          }
+        ]
+      },
+      {
+        id: 3,
+        texto: "Al día siguiente, el rey va al foso y encuentra a Daniel vivo. Dios había cerrado la boca de los leones.",
+        opciones: [
+          {
+            texto: "Dar gloria a Dios por haberlo protegido y seguir siendo fiel.",
+            siguiente: null,
+            esBuena: true,
+            comentario: "El testimonio de Daniel ayudó a que otros creyeran en el Dios verdadero."
+          },
+          {
+            texto: "Quedarse callado y no contar el milagro a nadie.",
+            siguiente: null,
+            esBuena: false,
+            comentario: "Los milagros pueden fortalecer la fe de muchas personas cuando los compartimos."
+          }
+        ],
+        final: true
+      }
+    ]
+  }
+};
+
+
+    const selectAventura = document.getElementById("select-aventura");
+    const btnComenzar = document.getElementById("btn-comenzar");
+    const btnReiniciar = document.getElementById("btn-reiniciar");
+
+    const nombrePersonajeEl = document.getElementById("nombre-personaje");
+    const numeroEscenaEl = document.getElementById("numero-escena");
+    const puntosFeEl = document.getElementById("puntos-fe");
+    const textoEscenaEl = document.getElementById("texto-escena");
+    const contenedorOpcionesEl = document.getElementById("contenedor-opciones");
+    const feedbackEl = document.getElementById("feedback");
+
+    let aventuraActualId = null;
+    let indiceEscena = 0;
+    let puntosFe = 0;
+    let escenaActual = null;
+
+    function iniciarAventura() {
+      aventuraActualId = selectAventura.value;
+      indiceEscena = 0;
+      puntosFe = 0;
+      puntosFeEl.textContent = "0";
+      feedbackEl.style.display = "none";
+      mostrarEscena();
+    }
+
+    function reiniciar() {
+      aventuraActualId = null;
+      indiceEscena = 0;
+      puntosFe = 0;
+      puntosFeEl.textContent = "0";
+      nombrePersonajeEl.textContent = "–";
+      numeroEscenaEl.textContent = "–";
+      textoEscenaEl.textContent = "Presiona “Comenzar aventura” para iniciar.";
+      contenedorOpcionesEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+    }
+
+    function mostrarEscena() {
+      if (!aventuraActualId) return;
+
+      const aventura = aventuras[aventuraActualId];
+      const escenas = aventura.escenas;
+
+      if (indiceEscena < 0 || indiceEscena >= escenas.length) {
+        return;
+      }
+
+      escenaActual = escenas[indiceEscena];
+      nombrePersonajeEl.textContent = aventura.nombre;
+      numeroEscenaEl.textContent = (indiceEscena + 1) + " de " + escenas.length;
+
+      textoEscenaEl.textContent = escenaActual.texto;
+      contenedorOpcionesEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+
+      escenaActual.opciones.forEach((opcion, index) => {
+        const btn = document.createElement("button");
+        btn.className = "opcion-btn";
+        btn.textContent = opcion.texto;
+        btn.addEventListener("click", () => manejarOpcion(index));
+        contenedorOpcionesEl.appendChild(btn);
+      });
+    }
+
+    function manejarOpcion(indiceOpcion) {
+      if (!escenaActual) return;
+
+      const opcion = escenaActual.opciones[indiceOpcion];
+
+      // Deshabilitar botones
+      contenedorOpcionesEl.querySelectorAll(".opcion-btn").forEach(btn => {
+        btn.disabled = true;
+      });
+
+      // Actualizar puntos de fe
+      if (opcion.esBuena) {
+        puntosFe++;
+        puntosFeEl.textContent = puntosFe.toString();
+      }
+
+      // Mostrar comentario
+      feedbackEl.style.display = "block";
+      feedbackEl.className = "feedback " + (escenaActual.final ? "fin" : "ok");
+      feedbackEl.textContent = opcion.comentario;
+
+      if (escenaActual.final || opcion.siguiente === null) {
+        // Aventura terminada
+        const aventura = aventuras[aventuraActualId];
+        const escenas = aventura.escenas;
+        const totalBuenas = escenas.length; // en cada escena hay 1 opción buena principal
+
+        const mensajeFinal = ` Has completado la aventura de ${aventura.nombre}. Tomaste ${puntosFe} decisión(es) de fe de un total posible de ${totalBuenas}.`;
+        feedbackEl.textContent += mensajeFinal;
+      } else {
+        // Ir a la siguiente escena después de un pequeño tiempo
+        setTimeout(() => {
+          indiceEscena = escenaActualesIndexPorId(opcion.siguiente, aventuraActualId);
+          mostrarEscena();
+        }, 900);
+      }
+    }
+
+    function escenaActualesIndexPorId(idEscena, aventuraId) {
+      const aventura = aventuras[aventuraId];
+      return aventura.escenas.findIndex(e => e.id === idEscena);
+    }
+
+    // Eventos
+    btnComenzar.addEventListener("click", iniciarAventura);
+    btnReiniciar.addEventListener("click", reiniciar);
+
+    // Estado inicial
+    reiniciar();
+  </script>
+</body>
+</html>

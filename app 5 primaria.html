@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis metas con Jesús</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 24px;
+      padding: 20px;
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Menú superior */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(189, 240, 7, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarjeta h2 span.icono {
+      font-size: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #22c55e;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #16a34a;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .fila-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lista-metas {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .meta-item {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-nombre {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .meta-area {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .meta-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip-area {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .semana-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .semana-rango {
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #1d4ed8;
+    }
+
+    .tabla-metas-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    td.meta-col {
+      text-align: left;
+      font-weight: 600;
+      color: #111827;
+      background: #f9fafb;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    .celda-btn {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 3px 8px;
+      font-size: 0.8rem;
+      background: #ffffff;
+      cursor: pointer;
+      min-width: 36px;
+    }
+
+    .celda-btn.hecho {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    .celda-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .resumen {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    .resumen strong {
+      color: #16a34a;
+    }
+
+    .nota-pequena {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Mis metas con Jesús</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de la Primaria">
+      <a href="index.html">Inicio</a>
+      <a href="app 1 primaria.html">App 1</a>
+      <a href="app 2 primaria.html">App 2</a>
+      <a href="app 3 primaria.html">App 3</a>
+      <a href="app 4 primaria.html">App 4</a>
+      <a href="app 5 primaria.html" class="active">App 5</a>
+      <a href="app 6 primaria.html">App 6</a>
+      <a href="app 7 primaria.html">App 7</a>
+      <a href="app 8 primaria.html">App 8</a>
+      <a href="app 9 primaria.html">App 9</a>
+      <a href="app 10 primaria.html">Artículos de Fe</a>
+    </nav>
+
+    <p class="descripcion">
+      Elige metas sencillas (como orar, leer las Escrituras o ser amable) y marca cada día si lo lograste.
+    </p>
+
+    <div class="grid">
+      <!-- Izquierda: crear metas y lista -->
+      <div>
+        <div class="tarjeta">
+          <h2><span class="icono">✨</span>Nueva meta</h2>
+          <form id="form-meta">
+            <label for="meta-nombre">¿Qué meta quieres trabajar?</label>
+            <input type="text" id="meta-nombre" placeholder="Ej: Orar todas las noches" required>
+
+            <label for="meta-area">Área</label>
+            <select id="meta-area">
+              <option value="oracion">Oración</option>
+              <option value="escrituras">Escrituras</option>
+              <option value="bondad">Bondad / servicio</option>
+              <option value="familia">Familia</option>
+              <option value="templo">Asistir al Templo</option>
+              <option value="noche de hogar">Noche de Hogar</option>
+              <option value="servicio">Servir a los demás</option>
+              <option value="otra">Otra</option>
+            </select>
+
+            <div class="fila-botones">
+              <button type="submit" class="btn-primario">Agregar meta</button>
+              <button type="button" class="btn-secundario" id="btn-limpiar-meta">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tarjeta">
+          <h2><span class="icono">📋</span>Metas activas</h2>
+          <div class="lista-metas" id="lista-metas">
+            <!-- metas aquí -->
+          </div>
+          <p class="nota-pequena">
+            Sugerencia: mantén pocas metas (2 o 3) para que los niños no se frustren.  
+            Cuando una ya es hábito, puedes borrarla y crear otra.
+          </p>
+        </div>
+      </div>
+
+      <!-- Derecha: tabla de semana -->
+      <div>
+        <div class="tarjeta">
+          <h2><span class="icono">📅</span>Semana con Jesús</h2>
+
+          <div class="semana-info">
+            <div class="semana-rango" id="semana-rango">Semana actual</div>
+            <div>
+              Días marcados esta semana: <strong id="total-hechos">0</strong>
+            </div>
+          </div>
+
+          <div class="tabla-metas-wrapper">
+            <table id="tabla-metas">
+              <!-- Se llena con JS -->
+            </table>
+          </div>
+
+          <div class="resumen" id="resumen-metas"></div>
+
+          <p class="nota-pequena">
+            Toca los círculos de cada día para marcar si cumpliste la meta (✅).  
+            Al cambiar de semana, la tabla se reinicia automáticamente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_GOALS = "mis_metas_jesus_goals_v1";
+    const STORAGE_TRACK = "mis_metas_jesus_track_v1";
+
+    const formMeta = document.getElementById("form-meta");
+    const metaNombreInput = document.getElementById("meta-nombre");
+    const metaAreaInput = document.getElementById("meta-area");
+    const btnLimpiarMeta = document.getElementById("btn-limpiar-meta");
+
+    const listaMetasEl = document.getElementById("lista-metas");
+    const semanaRangoEl = document.getElementById("semana-rango");
+    const tablaMetasEl = document.getElementById("tabla-metas");
+    const resumenMetasEl = document.getElementById("resumen-metas");
+    const totalHechosEl = document.getElementById("total-hechos");
+
+    let metas = [];
+    let track = { weekId: null, data: {} }; // data: { metaId: [bool x7] }
+    let currentWeekId = null;
+
+    function getMonday(date) {
+      const d = new Date(date);
+      const day = (d.getDay() + 6) % 7; // lunes=0
+      d.setDate(d.getDate() - day);
+      d.setHours(0,0,0,0);
+      return d;
+    }
+
+    function formatDateDM(d) {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      return `${dd}/${mm}`;
+    }
+
+    function initWeek() {
+      const today = new Date();
+      const monday = getMonday(today);
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+
+      currentWeekId = monday.toISOString().slice(0,10);
+      semanaRangoEl.textContent = `Semana: ${formatDateDM(monday)} – ${formatDateDM(sunday)}`;
+    }
+
+    function loadGoals() {
+      try {
+        const data = localStorage.getItem(STORAGE_GOALS);
+        metas = data ? JSON.parse(data) : [];
+      } catch (e) {
+        metas = [];
+      }
+    }
+
+    function saveGoals() {
+      localStorage.setItem(STORAGE_GOALS, JSON.stringify(metas));
+    }
+
+    function loadTrack() {
+      try {
+        const data = localStorage.getItem(STORAGE_TRACK);
+        track = data ? JSON.parse(data) : { weekId: null, data: {} };
+      } catch (e) {
+        track = { weekId: null, data: {} };
+      }
+
+      if (track.weekId !== currentWeekId) {
+        // Nueva semana: reiniciar
+        track = { weekId: currentWeekId, data: {} };
+        saveTrack();
+      }
+    }
+
+    function saveTrack() {
+      localStorage.setItem(STORAGE_TRACK, JSON.stringify(track));
+    }
+
+    function areaLabel(area) {
+      switch (area) {
+        case "oracion": return "Oración";
+        case "escrituras": return "Escrituras";
+        case "bondad": return "Bondad / servicio";
+        case "familia": return "Familia";
+        case "templo": return "Templo";
+        case "noche de hogar": return "Noche de Hogar";
+        case "servicio": return "Servicio a los demás";
+        default: return "Otra";
+      }
+    }
+
+    function renderMetasList() {
+      listaMetasEl.innerHTML = "";
+
+      if (metas.length === 0) {
+        const div = document.createElement("div");
+        div.style.fontSize = "0.9rem";
+        div.style.color = "#6b7280";
+        div.style.textAlign = "center";
+        div.textContent = "Aún no hay metas. Crea una arriba.";
+        listaMetasEl.appendChild(div);
+        return;
+      }
+
+      metas.forEach(meta => {
+        const item = document.createElement("div");
+        item.className = "meta-item";
+        item.dataset.id = meta.id;
+
+        const info = document.createElement("div");
+        info.className = "meta-info";
+
+        const nombre = document.createElement("div");
+        nombre.className = "meta-nombre";
+        nombre.textContent = meta.nombre;
+
+        const area = document.createElement("div");
+        area.className = "meta-area";
+        area.textContent = areaLabel(meta.area);
+
+        info.appendChild(nombre);
+        info.appendChild(area);
+
+        const botones = document.createElement("div");
+        botones.className = "meta-botones";
+
+        const chip = document.createElement("span");
+        chip.className = "chip-area";
+        chip.textContent = "Meta activa";
+
+        const btnBorrar = document.createElement("button");
+        btnBorrar.className = "btn-secundario";
+        btnBorrar.style.fontSize = "0.75rem";
+        btnBorrar.textContent = "Borrar";
+        btnBorrar.addEventListener("click", () => borrarMeta(meta.id));
+
+        botones.appendChild(chip);
+        botones.appendChild(btnBorrar);
+
+        item.appendChild(info);
+        item.appendChild(botones);
+
+        listaMetasEl.appendChild(item);
+      });
+    }
+
+    function ensureTrackForMeta(metaId) {
+      if (!track.data[metaId]) {
+        track.data[metaId] = [false, false, false, false, false, false, false];
+      }
+    }
+
+    function renderTablaMetas() {
+      tablaMetasEl.innerHTML = "";
+
+      const dias = ["L", "M", "X", "J", "V", "S", "D"];
+
+      if (metas.length === 0) {
+        const thead = document.createElement("thead");
+        const trHead = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = "Metas";
+        trHead.appendChild(th);
+        thead.appendChild(trHead);
+        tablaMetasEl.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 1;
+        td.style.textAlign = "center";
+        td.style.padding = "10px 0";
+        td.style.color = "#6b7280";
+        td.textContent = "Primero crea una meta para ver la tabla.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        tablaMetasEl.appendChild(tbody);
+
+        totalHechosEl.textContent = "0";
+        resumenMetasEl.textContent = "";
+        return;
+      }
+
+      const thead = document.createElement("thead");
+      const trHead = document.createElement("tr");
+
+      const thMeta = document.createElement("th");
+      thMeta.textContent = "Meta";
+      trHead.appendChild(thMeta);
+
+      dias.forEach((d) => {
+        const th = document.createElement("th");
+        th.textContent = d;
+        trHead.appendChild(th);
+      });
+
+      const thTotal = document.createElement("th");
+      thTotal.textContent = "Total";
+      trHead.appendChild(thTotal);
+
+      thead.appendChild(trHead);
+      tablaMetasEl.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      metas.forEach((meta) => {
+        ensureTrackForMeta(meta.id);
+        const estados = track.data[meta.id];
+
+        const tr = document.createElement("tr");
+
+        const tdMeta = document.createElement("td");
+        tdMeta.className = "meta-col";
+        tdMeta.textContent = meta.nombre;
+        tr.appendChild(tdMeta);
+
+        let countHechos = 0;
+
+        dias.forEach((d, index) => {
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.className = "celda-btn";
+          btn.dataset.metaId = meta.id;
+          btn.dataset.diaIndex = index;
+
+          if (estados[index]) {
+            btn.classList.add("hecho");
+            btn.textContent = "✅";
+            countHechos++;
+          } else {
+            btn.textContent = "–";
+          }
+
+          btn.addEventListener("click", () => toggleDia(meta.id, index));
+
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        const tdTotal = document.createElement("td");
+        tdTotal.textContent = `${countHechos}/7`;
+        tr.appendChild(tdTotal);
+
+        tbody.appendChild(tr);
+      });
+
+      tablaMetasEl.appendChild(tbody);
+
+      actualizarResumen();
+    }
+
+    function toggleDia(metaId, diaIndex) {
+      ensureTrackForMeta(metaId);
+      track.data[metaId][diaIndex] = !track.data[metaId][diaIndex];
+      saveTrack();
+      renderTablaMetas();
+    }
+
+    function rebuildTabla() {
+      renderTablaMetas();
+    }
+
+    function borrarMeta(id) {
+      if (!confirm("¿Seguro que quieres borrar esta meta?")) return;
+      metas = metas.filter(m => m.id !== id);
+      delete track.data[id];
+      saveGoals();
+      saveTrack();
+      renderMetasList();
+      rebuildTabla();
+    }
+
+    function limpiarMetaForm() {
+      metaNombreInput.value = "";
+      metaAreaInput.value = "oracion";
+      metaNombreInput.focus();
+    }
+
+    function actualizarResumen() {
+      let totalHechos = 0;
+      let totalPosibles = 0;
+
+      metas.forEach(meta => {
+        ensureTrackForMeta(meta.id);
+        const estados = track.data[meta.id];
+        estados.forEach(v => {
+          if (v) totalHechos++;
+        });
+        totalPosibles += 7;
+      });
+
+      totalHechosEl.textContent = totalHechos.toString();
+
+      if (metas.length === 0) {
+        resumenMetasEl.textContent = "";
+        return;
+      }
+
+      const porcentaje = totalPosibles
+        ? Math.round((totalHechos / totalPosibles) * 100)
+        : 0;
+
+      let mensaje = `Esta semana has cumplido aproximadamente el ${porcentaje}% de tus metas marcadas. `;
+      if (porcentaje >= 80) {
+        mensaje += "¡Muy bien! Estás formando hermosos hábitos con Jesús. 🌟";
+      } else if (porcentaje >= 40) {
+        mensaje += "Vas por buen camino. Recuerda que lo importante es seguir intentándolo. 🙂";
+      } else {
+        mensaje += "Está bien si hay días difíciles. Jesús ve tu deseo de mejorar y te ayuda a seguir adelante. 💛";
+      }
+
+      resumenMetasEl.innerHTML = mensaje;
+    }
+
+    // Eventos
+    formMeta.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = metaNombreInput.value.trim();
+      const area = metaAreaInput.value;
+
+      if (!nombre) return;
+      if (metas.length >= 5) {
+        alert("Por ahora, limita el número de metas activas a 5 para que sea manejable.");
+        return;
+      }
+
+      const nueva = {
+        id: Date.now().toString(),
+        nombre,
+        area
+      };
+
+      metas.push(nueva);
+      saveGoals();
+      ensureTrackForMeta(nueva.id);
+      saveTrack();
+
+      renderMetasList();
+      rebuildTabla();
+      limpiarMetaForm();
+    });
+
+    btnLimpiarMeta.addEventListener("click", () => {
+      limpiarMetaForm();
+    });
+
+    // Inicializar
+    initWeek();
+    loadGoals();
+    loadTrack();
+    renderMetasList();
+    renderTablaMetas();
+  </script>
+</body>
+</html>

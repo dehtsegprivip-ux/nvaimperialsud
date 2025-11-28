@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Artículos de Fe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+  
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #064edf;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 24px;
+      padding: 20px;
+      max-width: 970px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      color: #111827;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú superior de pestañas (ajusta los href si quieres) */
+    .top-tabs {
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #111827;
+    }
+
+    .top-tabs a {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #e5e7eb;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .top-tabs a.active {
+      background: #facc15;
+      color: #111827;
+      border-color: rgba(250, 204, 21, 0.6);
+    }
+
+    .barra-superior {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .badge {
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tarjeta h2 span.icono {
+      font-size: 1.2rem;
+    }
+
+    .texto-articulo {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      white-space: pre-wrap; /* respeta saltos de línea si los hubiera */
+    }
+
+    .texto-articulo.oculto {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    .pregunta {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #111827;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .opciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .opcion-btn {
+      flex: 1 1 110px;
+      text-align: center;
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.1s, border-color 0.1s;
+    }
+
+    .opcion-btn:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .opcion-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .opcion-correcta {
+      background: #dcfce7 !important;
+      border-color: #16a34a;
+    }
+
+    .opcion-incorrecta {
+      background: #fee2e2 !important;
+      border-color: #b91c1c;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback.final {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .fila-botones {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .btn-primario:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .resultado-final {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #f3f4f6;
+      color: #374151;
+      display: none;
+    }
+
+    .nota {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .nota strong {
+      font-weight: 600;
+    }
+
+    .fila-superior-texto {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Artículos de Fe</h1>
+
+    <!-- Menú (opcional, ajusta las rutas si quieres integrarlo) -->
+    <nav class="top-tabs">
+      <a href="index.html">Inicio</a>
+      <a href="app 1 primaria.html">App 1</a>
+      <a href="app 2 primaria.html">App 2</a>
+      <a href="app 3 primaria.html">App 3</a>
+      <a href="app 4 primaria.html">App 4</a>
+      <a href="app 5 primaria.html">App 5</a>
+      <a href="app 6 primaria.html">App 6</a>
+      <a href="app 7 primaria.html">App 7</a>
+      <a href="app 8 primaria.html">App 8</a>
+      <a href="app 9 primaria.html">App 9</a>
+      <a href="app 10 primaria.html" class="active">Artículos de Fe</a>
+    </nav>
+
+    <p class="descripcion">
+      Se muestra el texto de un Artículo de Fe (tal como está escrito).  
+      El niño elige qué número de Artículo de Fe es.  
+      Luego puede <strong>ocultar el texto</strong> para recitarlo de memoria.
+    </p>
+
+    <div class="barra-superior">
+      <span class="badge">Pregunta: <strong id="progreso">0 / 13</strong></span>
+      <span class="badge">Respuestas correctas: <strong id="puntos-fe">0</strong></span>
+    </div>
+
+    <div class="tarjeta">
+      <h2><span class="icono">📖</span>Texto del Artículo</h2>
+
+      <div class="fila-superior-texto">
+        <span id="info-articulo">Presiona “Comenzar” para iniciar.</span>
+        <button class="btn btn-secundario" id="btn-toggle-texto" disabled>Ocultar texto</button>
+      </div>
+
+      <p class="texto-articulo" id="texto-articulo">
+        Cuando empieces el juego, aquí aparecerá el texto completo de un Artículo de Fe.
+      </p>
+
+      <div class="pregunta" id="pregunta" style="display:none;">
+        ¿Qué número de Artículo de Fe es este?
+      </div>
+
+      <div class="opciones" id="opciones">
+        <!-- Botones de opciones -->
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <div class="fila-botones">
+      <button class="btn btn-secundario" id="btn-reiniciar">Reiniciar</button>
+      <button class="btn btn-primario" id="btn-siguiente">Comenzar</button>
+    </div>
+
+    <div class="resultado-final" id="resultado-final"></div>
+
+    <p class="nota">
+      Idea: después de ver la respuesta correcta, invita al niño a decir:  
+      <strong>“Artículo de Fe número X...”</strong> y recitarlo mirando o sin mirar el texto.
+    </p>
+  </div>
+
+  <script>
+    // 13 Artículos de Fe
+    const articulos = [
+      {
+        numero: 1,
+        texto: `Nosotros creemos en Dios el Eterno Padre, y en su Hijo Jesucristo, y en el Espíritu Santo.`
+      },
+      {
+        numero: 2,
+        texto: `Creemos que los hombres serán castigados por sus propios pecados, y no por la transgresión de Adán.`
+      },
+      {
+        numero: 3,
+        texto: `Creemos que por la expiación de Cristo, todo el género humano puede salvarse, mediante la obediencia a las leyes y ordenanzas del Evangelio.`
+      },
+      {
+        numero: 4,
+        texto: `Creemos que los primeros principios y ordenanzas del Evangelio son: primero, Fe en el Señor Jesucristo; segundo, Arrepentimiento; tercero, Bautismo por inmersión para la remisión de los pecados; cuarto, Imposición de manos para comunicar el don del Espíritu Santo.`
+      },
+      {
+        numero: 5,
+        texto: `Creemos que el hombre debe ser llamado por Dios, por profecía y la imposición de manos, por aquellos que tienen la autoridad, a fin de que pueda predicar el evangelio y administrar sus ordenanzas.`
+      },
+      {
+        numero: 6,
+        texto: `Creemos en la misma organización que existió en la Iglesia Primitiva, esto es, apóstoles, profetas, pastores, maestros, evangelistas, etc.`
+      },
+      {
+        numero: 7,
+        texto: `Creemos en el don de lenguas, profecía, revelación, visiones, sanidades, interpretación de lenguas, etc.`
+      },
+      {
+        numero: 8,
+        texto: `Creemos que la Biblia es la palabra de Dios hasta donde esté traducida correctamente; también creemos que el Libro de Mormón es la palabra de Dios.`
+      },
+      {
+        numero: 9,
+        texto: `Creemos todo lo que Dios ha revelado, todo lo que actualmente revela, y creemos que aún revelará muchos grandes e importantes asuntos pertenecientes al reino de Dios.`
+      },
+      {
+        numero: 10,
+        texto: `Creemos en la congregación literal del pueblo de Israel y en la restauración de las Diez Tribus; que Sion (la Nueva Jerusalén) será edificada sobre el continente americano; que Cristo reinará personalmente sobre la tierra, y que la tierra será renovada y recibirá su gloria paradisíaca.`
+      },
+      {
+        numero: 11,
+        texto: `Reclamamos el derecho de adorar a Dios Todopoderoso conforme a los dictados de nuestra propia conciencia, y concedemos a todos los hombres el mismo privilegio: que adoren cómo, dónde o lo que deseen.`
+      },
+      {
+        numero: 12,
+        texto: `Creemos en estar sujetos a los reyes, presidentes, gobernantes y magistrados; en obedecer, honrar y sostener la ley.`
+      },
+      {
+        numero: 13,
+        texto: `Creemos en ser honrados, verídicos, castos, benevolentes, virtuosos y en hacer el bien a todos los hombres; en verdad, podemos decir que seguimos la admonición de Pablo: Todo lo creemos, todo lo esperamos; hemos sufrido muchas cosas, y esperamos poder sufrir todas las cosas. Si hay algo virtuoso, o bello, o de buena reputación, o digno de alabanza, a esto aspiramos.`
+      }
+    ];
+
+    const progresoEl = document.getElementById("progreso");
+    const puntosFeEl = document.getElementById("puntos-fe");
+    const textoArticuloEl = document.getElementById("texto-articulo");
+    const infoArticuloEl = document.getElementById("info-articulo");
+    const preguntaEl = document.getElementById("pregunta");
+    const opcionesEl = document.getElementById("opciones");
+    const feedbackEl = document.getElementById("feedback");
+    const btnReiniciar = document.getElementById("btn-reiniciar");
+    const btnSiguiente = document.getElementById("btn-siguiente");
+    const btnToggleTexto = document.getElementById("btn-toggle-texto");
+    const resultadoFinalEl = document.getElementById("resultado-final");
+
+    let ordenPreguntas = [];
+    let indicePregunta = -1; // antes de empezar
+    let puntos = 0;
+    let yaRespondio = false;
+    let textoOculto = false;
+
+    function mezclar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function inicializarJuego() {
+      const indices = articulos.map((_, i) => i);
+      ordenPreguntas = mezclar(indices);
+      indicePregunta = -1;
+      puntos = 0;
+      yaRespondio = false;
+      textoOculto = false;
+      textoArticuloEl.classList.remove("oculto");
+      btnToggleTexto.textContent = "Ocultar texto";
+      btnToggleTexto.disabled = true;
+      resultadoFinalEl.style.display = "none";
+      feedbackEl.style.display = "none";
+      opcionesEl.innerHTML = "";
+      textoArticuloEl.textContent =
+        "Cuando inicie el juego, aquí aparecerá el texto completo de un Artículo de Fe.";
+      infoArticuloEl.textContent = "Presiona “Comenzar” para iniciar.";
+      preguntaEl.style.display = "none";
+      btnSiguiente.textContent = "Comenzar";
+      actualizarProgreso();
+    }
+
+    function actualizarProgreso() {
+      const total = articulos.length;
+      const actual = indicePregunta >= 0 ? indicePregunta + 1 : 0;
+      progresoEl.textContent = `${actual} / ${total}`;
+      puntosFeEl.textContent = puntos.toString();
+    }
+
+    function generarOpciones(numeroCorrecto) {
+      const numeros = [];
+      for (let i = 1; i <= 13; i++) {
+        if (i !== numeroCorrecto) numeros.push(i);
+      }
+      const mezclados = mezclar(numeros);
+      const opcionesNumeros = mezclados.slice(0, 3).concat(numeroCorrecto);
+      return mezclar(opcionesNumeros);
+    }
+
+    function mostrarPregunta() {
+      indicePregunta++;
+      const total = articulos.length;
+
+      if (indicePregunta >= total) {
+        mostrarResultadoFinal();
+        return;
+      }
+
+      const indiceArticulo = ordenPreguntas[indicePregunta];
+      const articulo = articulos[indiceArticulo];
+
+      yaRespondio = false;
+      textoOculto = false;
+      textoArticuloEl.classList.remove("oculto");
+      btnToggleTexto.disabled = false;
+      btnToggleTexto.textContent = "Ocultar texto";
+
+      infoArticuloEl.textContent = "Lee el texto y luego elige el número de Artículo de Fe.";
+      textoArticuloEl.textContent = articulo.texto;
+
+      preguntaEl.style.display = "block";
+      opcionesEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+
+      const nums = generarOpciones(articulo.numero);
+      nums.forEach(num => {
+        const btn = document.createElement("button");
+        btn.className = "opcion-btn";
+        btn.textContent = "Artículo de Fe " + num;
+        btn.addEventListener("click", () => manejarRespuesta(num, articulo.numero));
+        opcionesEl.appendChild(btn);
+      });
+
+      btnSiguiente.textContent =
+        indicePregunta === total - 1 ? "Ver resultado final" : "Saltar / siguiente";
+
+      actualizarProgreso();
+    }
+
+    function manejarRespuesta(numElegido, numCorrecto) {
+      if (yaRespondio) return;
+      yaRespondio = true;
+
+      const botones = opcionesEl.querySelectorAll(".opcion-btn");
+      botones.forEach(btn => {
+        btn.disabled = true;
+        const texto = btn.textContent;
+        const numero = parseInt(texto.replace(/\D/g, ""), 10);
+        if (numero === numCorrecto) {
+          btn.classList.add("opcion-correcta");
+        }
+        if (numero === numElegido && numero !== numCorrecto) {
+          btn.classList.add("opcion-incorrecta");
+        }
+      });
+
+      feedbackEl.style.display = "block";
+      if (numElegido === numCorrecto) {
+        puntos++;
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent =
+          `¡Muy bien! Este es el Artículo de Fe ${numCorrecto}.`;
+      } else {
+        feedbackEl.className = "feedback error";
+        feedbackEl.textContent =
+          `Casi. Este texto corresponde al Artículo de Fe ${numCorrecto}.`;
+      }
+
+      actualizarProgreso();
+    }
+
+    function mostrarResultadoFinal() {
+      const total = articulos.length;
+      const porcentaje = Math.round((puntos / total) * 100);
+      let mensaje =
+        `Has completado los ${total} Artículos de Fe. Adivinaste correctamente ${puntos} de ${total} (${porcentaje}%). `;
+
+      if (porcentaje === 100) {
+        mensaje += "¡Excelente! Estás reconociendo muy bien cada artículo. 🌟";
+      } else if (porcentaje >= 60) {
+        mensaje += "¡Muy bien! Puedes volver a jugar para reforzar los que faltan. 🙂";
+      } else {
+        mensaje += "Es un buen comienzo. Repitan varias veces y los irán memorizando. 💪";
+      }
+
+      resultadoFinalEl.textContent = mensaje;
+      resultadoFinalEl.style.display = "block";
+
+      feedbackEl.style.display = "block";
+      feedbackEl.className = "feedback final";
+      feedbackEl.textContent =
+        "Puedes reiniciar el juego para seguir practicando los textos y los números.";
+      btnSiguiente.disabled = true;
+      btnToggleTexto.disabled = true;
+    }
+
+    function toggleTexto() {
+      if (indicePregunta < 0 || indicePregunta >= articulos.length) return;
+      textoOculto = !textoOculto;
+      textoArticuloEl.classList.toggle("oculto", textoOculto);
+      btnToggleTexto.textContent = textoOculto ? "Mostrar texto" : "Ocultar texto";
+    }
+
+    // Eventos
+    btnReiniciar.addEventListener("click", () => {
+      btnSiguiente.disabled = false;
+      inicializarJuego();
+    });
+
+    btnSiguiente.addEventListener("click", () => {
+      const total = articulos.length;
+      if (indicePregunta >= total) {
+        mostrarResultadoFinal();
+      } else {
+        mostrarPregunta();
+      }
+    });
+
+    btnToggleTexto.addEventListener("click", toggleTexto);
+
+    // Estado inicial
+    inicializarJuego();
+  </script>
+</body>
+</html>

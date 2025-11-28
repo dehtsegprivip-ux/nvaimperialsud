@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarjetas Haz lo Justo - Escoge lo Correcto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef;
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      padding: 20px 18px 24px;
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú superior (igual que en index, Apps 1 y 2 ) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(9, 216, 239, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border: 1px solid transparent;
+      transition: 
+       background 0.2s ease,
+       color 0.2s ease,
+       border-color 0.2s ease,
+       box-shadow 0.2s ease,
+       transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.2);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .ctr-badge {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .ctr-badge span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.06rem;
+      box-shadow: 0 3px 8px rgba(34, 197, 94 0.4);
+      font-size: 0.85rem;
+    }
+
+    .fila-superior {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .chip {
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background: #1d4ed8;
+    }
+
+    .tablero {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .tablero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .columna {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .titulo-columna {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .titulo-columna span.icono {
+      font-size: 1.1rem;
+    }
+
+    .lista-tarjetas {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tarjeta {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      color: #111827;
+      cursor: pointer;
+      transition: 
+       background 0.15s,
+       transform 0.1s,
+       box-shadow 0.1s, 
+       border-color 0.15s;
+    }
+
+    .tarjeta:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .tarjeta.seleccionada {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+      background: #eff6ff;
+    }
+
+    .tarjeta.emparejada {
+      background: #dcfce7;
+      border-color: #16a34a;
+      cursor: default;
+      box-shadow: none;
+      opacity: 0.97;
+    }
+
+    .tarjeta.emparejada:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .tarjeta.desactivada {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .texto-pequeno {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="contenedor" aria-labelledby="titulo-principal">
+    <header>
+    <h1 id="titulo-principal">Tarjetas Haz lo Justo – Escoge lo Correcto</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de la primaria">
+    <a href="index.html">Inicio</a>
+        <a href="app 1 primaria.html">App 1</a>
+        <a href="app 2 primaria.html">App 2</a>
+        <a href="app 3 primaria.html" class="active">App 3</a>
+        <a href="app 4 primaria.html">App 4</a>
+        <a href="app 5 primaria.html">App 5</a>
+        <a href="app 6 primaria.html">App 6</a>
+        <a href="app 7 primaria.html">App 7</a>
+        <a href="app 8 primaria.html">App 8</a>
+        <a href="app 9 primaria.html">App 9</a>
+        <a href="app 10 primaria.html">Artículos de Fe</a>
+      </nav>
+    </header>
+
+    <p class="descripcion">
+      Primero elige una <strong>situación</strong> (izquierda) y luego la <strong>decisión</strong> (derecha)
+      que mejor muestra “Escoger lo Correcto”.
+    </p>
+
+    <div class="ctr-badge">
+      <span>Haz lo Justo · ESCOGE LO CORRECTO</span>
+    </div>
+
+    <div class="fila-superior">
+      <span class="chip">
+      Pares correctos:
+      <strong id="pares-correctos">0</strong> / 
+      <span id="total-pares">0</span>
+    </span>
+    <button class="btn-primario" id="btn-reiniciar">Reiniciar / Mezclar</button>
+    </div>
+
+    <div class="tablero">
+      <div class="columna">
+        <div class="titulo-columna">
+          <span class="icono">📘</span> Situaciones
+        </div>
+        <div id="lista-situaciones" class="lista-tarjetas">
+          <!-- Situaciones -->
+        </div>
+      </div>
+
+      <div class="columna">
+        <div class="titulo-columna">
+          <span class="icono">✅</span> Decisiones
+        </div>
+        <div id="lista-decisiones" class="lista-tarjetas">
+          <!-- Decisiones -->
+        </div>
+      </div>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <p class="texto-pequeno">
+      Idea: después de jugar, inviten al niño a explicar <strong>por qué</strong> cree que esa decisión es la correcta
+      y cómo podría aplicarla en su vida.
+    </p>
+  </main>
+
+  <script>
+    const pares = [
+      {
+        id: "1",
+        situacion: "Un amigo te invita a hacer algo que sabes que tus padres no permitirían, mientras ellos no miran.",
+        decision: "Le dices con respeto que no quieres hacerlo y eliges algo que sea correcto, aunque sea difícil."
+      },
+      {
+        id: "2",
+        situacion: "En el recreo, ves a un niño nuevo que está solo, sin nadie con quien jugar.",
+        decision: "Te acercas, le sonríes y lo invitas a jugar con tu grupo de amigos."
+      },
+      {
+        id: "3",
+        situacion: "En casa, hay muchos quehaceres y un adulto te pide ayuda, pero tú quieres seguir jugando.",
+        decision: "Pausas tu juego y ayudas con buena actitud, y luego sigues jugando después."
+      },
+      {
+        id: "4",
+        situacion: "En clase, un compañero se equivoca leyendo y algunos se empiezan a reír de él.",
+        decision: "No te ríes y, más tarde, le dices algo amable para que se sienta mejor."
+      },
+      {
+        id: "5",
+        situacion: "Derramas algo sin querer y tienes miedo de que se enojen contigo si lo descubren.",
+        decision: "Limpias lo que puedas y dices la verdad sobre lo que pasó."
+      },
+      {
+        id: "6",
+        situacion: "Encuentras algo que no es tuyo entonces...",
+        decision: "Le dices a tus padres para que te ayuden a devolverlo a su dueño."
+      },
+      {
+        id: "7",
+        situacion: "En la escuela le hacen burla al profesor, entonces yo...",
+        decision: "Me pongo de pie y le pido a mis compañeros que no lo hagan por que el profesor debe ser respetado."
+      },
+      {
+        id: "8",
+        situacion: "Mi maestra de Primaria se equivoca al leer, algunos se rien de ella.",
+        decision: "No me rio, y al final de la clase me acerco y le digo algo amable para hacerla sentir bien."
+      },
+      {
+        id: "9",
+        situacion: "En la reunión sacramental mis amigos me invitan a jugar en el salón.",
+        decision: "Les digo juguemos despues, ya que la reunión sacramanetal es un momento sagrado."
+      },
+      {
+        id: "10",
+        situacion: "Cuando cometo un error, que mis padres no saben.",
+        decision: "Con valentía le digo a mis padres lo que hice y acepto las consecuencias."
+      }
+    ];
+
+    const listaSituacionesEl = document.getElementById("lista-situaciones");
+    const listaDecisionesEl = document.getElementById("lista-decisiones");
+    const feedbackEl = document.getElementById("feedback");
+    const paresCorrectosEl = document.getElementById("pares-correctos");
+    const totalParesEl = document.getElementById("total-pares");
+    const btnReiniciar = document.getElementById("btn-reiniciar");
+
+    let selectedSituationId = null;
+    let emparejados = 0;
+
+    function mezclar(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function renderTablero() {
+      listaSituacionesEl.innerHTML = "";
+      listaDecisionesEl.innerHTML = "";
+      emparejados = 0;
+      paresCorrectosEl.textContent = emparejados.toString();
+      totalParesEl.textContent = pares.length.toString();
+      selectedSituationId = null;
+      feedbackEl.style.display = "none";
+
+      // Situaciones en orden
+      pares.forEach(par => {
+        const div = document.createElement("div");
+        div.className = "tarjeta tarjeta-situacion";
+        div.dataset.id = par.id;
+        div.textContent = par.situacion;
+        div.addEventListener("click", () => seleccionarSituacion(par.id));
+        listaSituacionesEl.appendChild(div);
+      });
+
+      // Decisiones mezcladas
+      const decisionesMezcladas = mezclar([...pares]);
+      decisionesMezcladas.forEach(par => {
+        const div = document.createElement("div");
+        div.className = "tarjeta tarjeta-decision";
+        div.dataset.id = par.id;
+        div.textContent = par.decision;
+        div.addEventListener("click", () => seleccionarDecision(par.id));
+        listaDecisionesEl.appendChild(div);
+      });
+    }
+
+    function limpiarSeleccionSituaciones() {
+      document.querySelectorAll(".tarjeta-situacion").forEach(t => {
+        t.classList.remove("seleccionada");
+      });
+    }
+
+    function seleccionarSituacion(id) {
+      const tarjeta = document.querySelector(`.tarjeta-situacion[data-id="${id}"]`);
+      if (!tarjeta || tarjeta.classList.contains("emparejada")) return;
+
+      limpiarSeleccionSituaciones();
+      tarjeta.classList.add("seleccionada");
+      selectedSituationId = id;
+      feedbackEl.style.display = "none";
+    }
+
+    function seleccionarDecision(idDecision) {
+      const tarjetaDecision = document.querySelector(`.tarjeta-decision[data-id="${idDecision}"]`);
+      if (!tarjetaDecision || tarjetaDecision.classList.contains("emparejada")) return;
+
+      if (!selectedSituationId) {
+        feedbackEl.style.display = "block";
+        feedbackEl.className = "feedback error";
+        feedbackEl.textContent = "Primero elige una situación y luego una decisión.";
+        return;
+      }
+
+      const situacionId = selectedSituationId;
+
+      const tarjetaSituacion = document.querySelector(`.tarjeta-situacion[data-id="${situacionId}"]`);
+      if (!tarjetaSituacion) return;
+
+      if (situacionId === idDecision) {
+        // Correcto
+        tarjetaSituacion.classList.add("emparejada");
+        tarjetaDecision.classList.add("emparejada");
+        tarjetaSituacion.classList.remove("seleccionada");
+        emparejados++;
+        paresCorrectosEl.textContent = emparejados.toString();
+
+        feedbackEl.style.display = "block";
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent = "¡Muy bien! Esa decisión muestra que estás escogiendo lo correcto.";
+
+        selectedSituationId = null;
+
+        if (emparejados === pares.length) {
+          feedbackEl.textContent = "¡Excelente! Has emparejado todas las tarjetas escogiendo lo correcto. 🛡️";
+        }
+      } else {
+        // Emparejamiento Incorrecto
+        feedbackEl.style.display = "block";
+        feedbackEl.className = "feedback error";
+        feedbackEl.textContent = "Esa decisión no es la mejor para esa situación. Intenta otra combinación.";
+
+        // Pequeño “parpadeo” de error
+        tarjetaDecision.classList.add("seleccionada");
+        setTimeout(() => {
+          tarjetaDecision.classList.remove("seleccionada");
+        }, 400);
+      }
+    }
+
+    btnReiniciar.addEventListener("click", () => {
+      renderTablero();
+    });
+
+    // Inicializar
+    renderTablero();
+  </script>
+</body>
+</html>

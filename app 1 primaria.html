@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Qué haría Jesús?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/ico" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d7eef; /* mismo estilo general de la portada */
+      margin: 0;
+      padding: 12px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      margin: 0;
+      padding: px 18px 24px;
+      max-width: 980px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0 0 12px;
+      color: #111827;
+      font-size: 1.8rem;
+    }
+
+    .descripcion {
+      text-align: center;
+      color: #4b5563;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    /* Menú superior (mismo estilo que la página de inicio) */
+    .top-tabs {
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(167, 7, 7, 0.409);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      justify-content: center;
+    }
+
+    .top-tabs a {
+      position: relative;
+      overflow: hidden;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #111827;
+      border:1px solid transparent;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+      white-space:nowrap;
+    }
+
+    .top-tabs a:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-tabs a.active {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .barra-superior {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .badge {
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .tarjeta {
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .titulo-situacion {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .texto-situacion {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    .opciones {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opcion-btn {
+      width: 100%;
+      text-align: left;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: 
+        background 0.15s,
+        transform 0.1s, 
+        box-shadow 0.1s;
+    }
+
+    .opcion-btn:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .opcion-correcta {
+      background: #dcfce7 !important;
+      border-color: #16a34a;
+    }
+
+    .opcion-incorrecta {
+      background: #fee2e2 !important;
+      border-color: #b91c1c;
+    }
+
+    .opcion-btn:disabled {
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+      opacity: 0.95;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .fila-botones {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primario:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .btn-primario:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secundario:hover {
+      background: #d1d5db;
+    }
+
+    .resultado-final {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f3f4f6;
+      color: #374151;
+      display: none;
+    }
+
+    .texto-pequeno {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: #f9fafb;
+    }
+    
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .contenedor {
+        padding: 16px 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor" aria-labelledby="titulo-principal">
+    <header>
+    <h1 id="titulo-principal">¿Qué haría Jesús?</h1>
+
+    <!-- Menú -->
+    <nav class="top-tabs" aria-label="Menú de actividades de primaria">
+    <a href="index.html">Inicio</a>
+        <a href="app 1 primaria.html" class="active">App 1</a>
+        <a href="app 2 primaria.html">App 2</a>
+        <a href="app 3 primaria.html">App 3</a>
+        <a href="app 4 primaria.html">App 4</a>
+        <a href="app 5 primaria.html">App 5</a>
+        <a href="app 6 primaria.html">App 6</a>
+        <a href="app 7 primaria.html">App 7</a>
+        <a href="app 8 primaria.html">App 8</a>
+        <a href="app 9 primaria.html">App 9</a>
+        <a href="app 10 primaria.html">Articulos de Fe</a>
+      </nav>
+    </header>
+
+    <p class="descripcion">
+      Lee cada situación y elige la opción que mejor sigue el ejemplo de Jesús.
+      Ideal para niños de la Primaria con ayuda de su Maestra(o).
+    </p>
+
+    <div class="barra-superior" aria-label="polite">
+      <span class="badge">Situación: <strong id="progreso">1 / 1</strong></span>
+      <span class="badge">Puntaje: <strong id="puntaje">0</strong></span>
+    </div>
+
+    <section class="tarjeta" aria-label="Situación actual">
+      <div class="titulo-situacion" id="titulo-situacion">Situación</div>
+      <p class="texto-situacion" id="texto-situacion"></p>
+
+      <div class="opciones" id="opciones">
+        <!-- Botones de opciones -->
+      </div>
+
+      <div id="feedback" class="feedback" aria-label="polite"></div>
+    </section>
+
+    <div class="fila-botones">
+      <button id="btn-reiniciar" class="btn btn-secundario">Reiniciar</button>
+      <button id="btn-siguiente" class="btn btn-primario" disabled>Siguiente Situación</button>
+    </div>
+
+    <div id="resultado-final" class="resultado-final"></div>
+
+    <p class="texto-pequeno">
+      Sugerencia: Pregunta al niño por qué cree que esa opción se parece a lo que haría Jesús,
+      y deja que cuente experiencias de su vida.
+    </p>
+  </main>
+
+  <script>
+    const situaciones = [
+      {
+        titulo: "El compañero nuevo",
+        texto: "En el colegio, llega un compañero nuevo a tu curso. En el recreo está solo, sentado en una banca mirando al suelo.",
+        opciones: [
+          {
+            texto: "Te acercas, le sonríes y lo invitas a jugar con tus amigos.",
+            correcta: true,
+            explicacion: "Jesús se acercaba a los que estaban solos o necesitaban amor. Invitarlo a jugar es mostrarle que es bienvenido."
+          },
+          {
+            texto: "Lo miras de lejos, pero sigues jugando con tus amigos sin decir nada.",
+            correcta: false,
+            explicacion: "Es más fácil seguir con tus amigos, pero Jesús nos enseña a amar y recibir a los demás."
+          },
+          {
+            texto: "Te ríes un poco de él con otros compañeros porque se ve tímido.",
+            correcta: false,
+            explicacion: "Burlarse hiere el corazón. Jesús nunca se reiría de alguien que se siente solo."
+          }
+        ]
+      },
+      {
+        titulo: "El dibujo roto",
+        texto: "Tu hermano pequeño rompe sin querer un dibujo que te había costado mucho hacer.",
+        opciones: [
+          {
+            texto: "Le gritas muy fuerte y le dices que nunca más toque tus cosas.",
+            correcta: false,
+            explicacion: "Es normal sentirse triste, pero herir con gritos no sigue el ejemplo de Jesús."
+          },
+          {
+            texto: "Respiras profundo, lo perdonas y le explicas con calma que ese dibujo era importante para ti.",
+            correcta: true,
+            explicacion: "Jesús nos enseña a perdonar y hablar con amor, aun cuando estamos tristes."
+          },
+          {
+            texto: "No le hablas en todo el día para que se sienta mal.",
+            correcta: false,
+            explicacion: "Ignorar a alguien por mucho tiempo solo agranda el problema. Jesús invita a sanar el corazón."
+          }
+        ]
+      },
+      {
+        titulo: "Ayudar en casa",
+        texto: "Tu mamá está ocupada cocinando y limpiando. Te pide si puedes ayudar a ordenar la sala, pero tú estás viendo tu programa favorito.",
+        opciones: [
+          {
+            texto: "Le dices que no, porque quieres terminar tu programa primero.",
+            correcta: false,
+            explicacion: "A veces ayudar significa dejar algo que nos gusta por un momento. Jesús servía a los demás con disposición."
+          },
+          {
+            texto: "Apagas la tele, ayudas a ordenar y luego preguntas si puedes seguir viendo tu programa.",
+            correcta: true,
+            explicacion: "Ayudar con amor es una forma de seguir a Jesús. Después puedes disfrutar tu programa con más tranquilidad."
+          },
+          {
+            texto: "Haces como que no escuchaste para que otro hermano ayude.",
+            correcta: false,
+            explicacion: "Hacerse el desentendido no es honesto. Jesús nos invita a ser responsables."
+          }
+        ]
+      },
+      {
+        titulo: "Se burlan de un compañero",
+        texto: "En clase, algunos niños se ríen de un compañero porque se equivoca al leer en voz alta.",
+        opciones: [
+          {
+            texto: "Te unes a las risas para que no se rían de ti.",
+            correcta: false,
+            explicacion: "Reírse de alguien que lo está pasando mal no sigue el ejemplo de Jesús."
+          },
+          {
+            texto: "No te ríes y después te acercas a tu compañero para decirle que a todos nos cuesta a veces.",
+            correcta: true,
+            explicacion: "Jesús consolaría a quien se siente avergonzado y le mostraría amor y apoyo."
+          },
+          {
+            texto: "No dices nada, pero también te alejas de ese compañero para no estar con él.",
+            correcta: false,
+            explicacion: "No participar en la burla es bueno, pero también podemos mostrar amistad y apoyo."
+          }
+        ]
+      },
+      {
+        titulo: "Domingo en la mañana",
+        texto: "Es domingo en la mañana. Tienes sueño y también muchas ganas de quedarte jugando, pero tu familia se está preparando para ir a la capilla.",
+        opciones: [
+          {
+            texto: "Dices que te duele algo para quedarte en casa jugando.",
+            correcta: false,
+            explicacion: "Decir algo que no es verdad no es honesto. Jesús nos enseña a amar la verdad."
+          },
+          {
+            texto: "Te levantas aunque cueste un poco y te preparas para ir con tu familia a la capilla.",
+            correcta: true,
+            explicacion: "Esforzarse por adorar a Dios y aprender del Evangelio es una forma de seguir a Jesús."
+          },
+          {
+            texto: "Te vistes muy despacio para que ya sea tarde y no alcancen a ir.",
+            correcta: false,
+            explicacion: "Sabotear los planes de la familia no ayuda. Es mejor hablar con sinceridad de cómo te sientes."
+          }
+        ]
+      },
+      {
+        titulo: "La Sacramental",
+        texto: "Te encuentras con tu amigo y quieren jugar en el salón sacramental, sabes que eso sería una falta de respeto ya que viene la santa cena.",
+        opciones: [ 
+          {
+            texto: "Le dices a tu amigo que jueguen en silencio para no molestar a los demas hermanos.",
+            correcta: false,
+            explicacion: "Sabes que el jugar en el salón sacramental no es correcto, sobretodo a la hora de la santa cena",
+          },           
+          {
+            texto: "Le dices a tu amigo que jueguen en los pasillos de la Iglesia para no hacer ruido en el salón sacramental",
+            correcta: false,
+            explicacion: "Sabes que el momento más espiritual es la Santa Cena, y debes aprovecharlo en familia.",
+          },
+          {
+            texto: "Le dices a tu amigo que el salón sacramental no es para jugar, le dices que luego de la reunión podrán conversar más en la clase de primaria.",
+            correcta: true,
+            explicacion: "Bien, la Santa Cena es un momento sagrado, entonces se debe respetar, guardar silencio es una buena forma de respetar ese momento.",
+          }              
+        ]
+      },
+      {
+        titulo: "El Obispo",
+        texto: "Un miembro de tu familia es Obispo. ¿Te aprovechas de esto para hacer lo quieras en la Iglesia?",
+        opciones: [
+          {
+            texto: "Si, ya que puedes hacer lo quieras y nadie podrá decirte que no.",
+            correcta: false,
+            explicacion: "Ningún miembro de la Iglesia es superior a otro, Todos somos hijos de Dios y debemos respetarnos.",
+          },
+          {
+            texto: "No, obedeces los mandamientos y te esfuerzas por ser un buen ejemplo para los demás.",
+            correcta: true,
+            explicacion: "Correcto, el hecho de ser familiar de un Lider o un Obispo no nos da derechos por sobre los demás, sino todo lo contario."
+          },
+          {
+            texto: "Si, ya que el Obispo es superior a los demás, nadie puede decirme que hacer.",
+            correcta: false,
+            explicacion: "Todos somos hijos de un Padre Celestial, un Obispo no está por encima de ningún otro miembro de la Iglesia."
+          }
+        ]
+      },
+      {
+        titulo: "El Diezmo y las Ofrendas",
+        texto: "Soy un niño, asi que no es importante cumplir con este mandamiento.",
+        opciones: [
+          {
+            texto: "Correcto, el diezmo debe pagarlo quien trabaja, yo soy un niño y no trabajo, entonces estoy libre de este mandamiento.",
+            correcta: false,
+            explicacion: "Cualquier dinero que reciba, un regalo de cumpleaños, una mesada, etc. debo apartar el 10% para Dios.",
+          },
+          {
+            texto: "Correcto, solamente los adultos deben cumplir con el Diezmo y las Ofrendas",
+            correcta: false,
+            explicacion: "Como hijo de Dios debo prepararme desde ahora, cumpliendo con sus mandamientos, da lo mismo si soy un niño.",
+          },
+          {
+            texto: "Incorrecto, el Diezmo y las Ofendas son muy importantes, si me esfuerzo por cumplir este mandamiento seré como Jesús.",
+            correcta: true,
+            explicacion: "el Diezmo y Ofrendas, van de la mano, como niños, debenos esforzarnos para cumplir con este mandamiento.",
+          }
+        ]
+      },
+      {
+        titulo: "Soy un hijo de Dios",
+        texto: "Como tal debo esforzarme cada día para ser como Jesús",
+        opciones: [
+         {
+          texto: "solamente los domingos estudio las escrituras, el resto de la semana no es necesario",
+          correcta: false,
+          explicacion: "todos los días somos hijos de Dios, entonces todos los días debo comportarme como su hijo",
+         },
+         {
+          texto: "una escritura dice que de los niños es el reino de los cielos, entonces da lo mismo si me esfuerzo o no, el reino ya me lo gané",
+          correcta: false,
+          explicacion: "Nuestro Padre Celestial desea que hagamos su voluntad siempre, es lo que haría Jesús",
+         },
+         {
+          texto: "Como su hijo, debo hacer su voluntad siempre, no solamente al obedecer a Dios estoy haciendo su voluntad sino tambien al obedecer a mis Padres terrenales. Jesús lo hizo.",
+          correcta: true,
+          explicacion: "Jesucristo, el hijo de Dios, hizo la voluntad de su Padre todos los días de su vida. Si Jesús lo hizo... ¿Porque yo no?",
+         }
+        ]
+      },
+      {
+       titulo: "El Santo Templo",
+       texto: "Debo esforzarme por asistir al Templo",
+       opciones: [
+        {
+          texto: "al Templo iré cuando sea grande, mientras tanto no es importante.",
+          correcta: false,
+          explicacion: "Los convenios que hacemos en el Templo, ayudan a que las familias puedan ser eternas.",          
+        },
+        {
+          texto: "Desde ahora me esforzaré junto con mi familia para que podamos asistir al Templo.",
+          correcta: true,
+          explicacion: "Las familias pueden ser eternas, y el Santo Templo es el único lugar en la tierra donde podemos lograrlo.",
+        },
+        {
+          texto: "Cuando sea Misionero iré al Templo, antes no es necesario",
+          correcta: false,
+          explicacion: "Si quiero que mi familia sea eterna debo cooperar con mis padres para que lleguemos como familia al Santo Templo.",
+        }
+      ] 
+     },
+    ];
+
+    const progresoEl = document.getElementById("progreso");
+    const puntajeEl = document.getElementById("puntaje");
+    const tituloSituacionEl = document.getElementById("titulo-situacion");
+    const textoSituacionEl = document.getElementById("texto-situacion");
+    const opcionesEl = document.getElementById("opciones");
+    const feedbackEl = document.getElementById("feedback");
+    const btnReiniciar = document.getElementById("btn-reiniciar");
+    const btnSiguiente = document.getElementById("btn-siguiente");
+    const resultadoFinalEl = document.getElementById("resultado-final");
+
+    let indiceActual = 0;
+    let puntaje = 0;
+    let yaRespondio = false;
+
+    function actualizarProgreso() {
+      progresoEl.textContent = `${indiceActual + 1} / ${situaciones.length}`;
+      puntajeEl.textContent = puntaje;
+    }
+
+    function mostrarSituacion() {
+      const situacion = situaciones[indiceActual];
+      tituloSituacionEl.textContent = situacion.titulo;
+      textoSituacionEl.textContent = situacion.texto;
+
+      opcionesEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+      resultadoFinalEl.style.display = "none";
+      btnSiguiente.disabled = true;
+      yaRespondio = false;
+
+      situacion.opciones.forEach((opcion, index) => {
+        const btn = document.createElement("button");
+        btn.className = "opcion-btn";
+        btn.textContent = opcion.texto;
+        btn.dataset.index = index;
+        btn.addEventListener("click", () => manejarRespuesta(index));
+        opcionesEl.appendChild(btn);
+      });
+
+      actualizarProgreso();
+    }
+
+    function manejarRespuesta(indiceOpcion) {
+      if (yaRespondio) return;
+      yaRespondio = true;
+
+      const situacion = situaciones[indiceActual];
+      const opcionElegida = situacion.opciones[indiceOpcion];
+      const indiceCorrecto = situacion.opciones.findIndex(o => o.correcta);
+
+      const botones = opcionesEl.querySelectorAll(".opcion-btn");
+
+      botones.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === indiceCorrecto) {
+          btn.classList.add("opcion-correcta");
+        }
+        if (i === indiceOpcion && !opcionElegida.correcta) {
+          btn.classList.add("opcion-incorrecta");
+        }
+      });
+
+      feedbackEl.style.display = "block";
+      if (opcionElegida.correcta) {
+        puntaje++;
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent = "¡Muy bien! " + opcionElegida.explicacion;
+      } else {
+        feedbackEl.className = "feedback error";
+        feedbackEl.textContent = opcionElegida.explicacion;
+      }
+
+      actualizarProgreso();
+      btnSiguiente.disabled = false;
+
+      if (indiceActual === situaciones.length - 1) {
+        btnSiguiente.textContent = "Ver resultado final";
+      } else {
+        btnSiguiente.textContent = "Siguiente situación";
+      }
+    }
+
+    function siguienteSituacion() {
+      if (indiceActual < situaciones.length - 1) {
+        indiceActual++;
+        mostrarSituacion();
+      } else {
+        mostrarResultadoFinal();
+      }
+    }
+
+    function mostrarResultadoFinal() {
+      const total = situaciones.length;
+      const porcentaje = Math.round((puntaje / total) * 100);
+      let mensaje = `Respondiste correctamente ${puntaje} de ${total} situaciones. (${porcentaje}%) `;
+
+      if (porcentaje === 100) {
+        mensaje += "¡Excelente! Estás pensando muy parecido a lo que haría Jesús. 🌟";
+      } else if (porcentaje >= 60) {
+        mensaje += "¡Muy bien! Vas aprendiendo a elegir lo correcto. Sigue practicando. 🙂";
+      } else {
+        mensaje += "Buen comienzo. Puedes volver a jugar, leer con calma las explicaciones y mejorar. 💪";
+      }
+
+      resultadoFinalEl.textContent = mensaje;
+      resultadoFinalEl.style.display = "block";
+    }
+
+    function reiniciarJuego() {
+      indiceActual = 0;
+      puntaje = 0;
+      btnSiguiente.textContent = "Siguiente";
+      mostrarSituacion();
+    }
+
+    // Eventos
+    btnReiniciar.addEventListener("click", reiniciarJuego);
+    btnSiguiente.addEventListener("click", siguienteSituacion);
+
+    // Iniciar
+    mostrarSituacion();
+  </script>  
+</body>
+</html>
